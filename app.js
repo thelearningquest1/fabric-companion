@@ -722,6 +722,11 @@ const itemId = (season, cat, item) => `${season}__${cat}__${item}`; // same form
 
 const WARDROBE_FOR = { all: 'Everyone', women: 'Women', men: 'Men' };
 const FOR_TAG = { women: 'Womenswear', men: 'Menswear' };
+const SHOWING = {
+  all: 'Showing: <strong>everyone\'s wardrobe</strong>. Pieces just for women or just for men are tagged.',
+  women: 'Showing: <strong>women\'s wardrobe</strong>. Shared pieces plus pieces just for women.',
+  men: 'Showing: <strong>men\'s wardrobe</strong>. Shared pieces plus pieces just for men.'
+};
 const shows = (it, who) => !it.for || who === 'all' || it.for === who;
 
 function renderWardrobe() {
@@ -734,13 +739,15 @@ function renderWardrobe() {
   if (!forBox) {
     forBox = document.createElement('div');
     forBox.id = 'wardrobe-for';
-    forBox.className = 'chips for-chips';
-    forBox.setAttribute('role', 'group');
-    forBox.setAttribute('aria-label', 'Show pieces for');
-    $('#season-chips').before(forBox);
+    forBox.className = 'for-box';
+        $('#season-chips').before(forBox);
   }
-  forBox.innerHTML = '<span class="chips-label">Show pieces for</span>' + Object.keys(WARDROBE_FOR).map(k =>
-    `<button type="button" class="chip" data-for="${k}" aria-pressed="${k === who}">${WARDROBE_FOR[k]}</button>`).join('');
+  // A segmented switch that looks different from the season chips, plus a
+  // banner that says in words which wardrobe is showing.
+  forBox.innerHTML = '<p class="seg-label" id="for-label">Whose wardrobe?</p><div class="seg" role="group" aria-labelledby="for-label">' +
+    Object.keys(WARDROBE_FOR).map(k =>
+      `<button type="button" class="chip seg-btn" data-for="${k}" aria-pressed="${k === who}">${k === who ? '<span aria-hidden="true">✓ </span>' : ''}${WARDROBE_FOR[k]}</button>`).join('') +
+    `</div><p class="showing" role="status">${SHOWING[who]}</p>`;
   $$('#wardrobe-for .chip').forEach(c => c.addEventListener('click', () => {
     store.set(KEYS.wardrobeFor, c.dataset.for);
     track('wardrobe-for', { for: c.dataset.for });
@@ -757,7 +764,7 @@ function renderWardrobe() {
     if (!shows(it, who)) return;
     total++; if (ticks[itemId(s, cat.name, it.name)]) owned++;
   })));
-  $('#owned-count').textContent = `You have ticked ${owned} of ${total} pieces across all seasons.`;
+  $('#owned-count').textContent = `You have ticked ${owned} of ${total} pieces${who === 'all' ? '' : ` in the ${who === 'men' ? 'men' : 'women'}'s wardrobe`}, across all seasons.`;
 
   $('#capsule-content').innerHTML = `<p class="capsule-intro">${esc(data.intro)}</p>` + data.categories.map(cat => {
     const items = cat.items.filter(it => shows(it, who));

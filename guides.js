@@ -256,7 +256,8 @@ const CAPSULE = {
         name: 'Tailoring',
         items: [
           { name: 'Navy or dark blazer', essential: true, desc: 'Single-breasted. Lifts jeans, chinos or tailored trousers.', spec: 'Wool or a wool-rich blend. A cupro or viscose lining breathes better than polyester. Half-canvas construction if possible.' },
-          { name: 'Suit', essential: false, desc: 'For interviews, weddings and formal work. The jacket can double as a blazer.', spec: 'Wool or wool-rich blend; a mid-weight wool works across most seasons.' }
+          { name: 'Suit', essential: false, desc: 'For interviews, weddings and formal work. The jacket can double as a blazer.', spec: 'Wool or wool-rich blend; a mid-weight wool works across most seasons.' },
+          { name: 'Tie', essential: false, for: 'men', desc: 'One plain or subtly patterned tie for interviews and formal events.', spec: 'Silk or wool, with an interlining that lets it spring back after knotting.' }
         ]
       },
       {
@@ -348,7 +349,8 @@ const CAPSULE = {
       {
         name: 'Swimwear',
         items: [
-          { name: 'Swimwear', essential: false, desc: 'Swim shorts, a swimsuit or bikini.', spec: 'Polyamide or polyester with elastane. Polyester holds up better to chlorine; swim shorts are often 100% polyester.' }
+          { name: 'Swim shorts', essential: false, for: 'men', desc: 'Quick-drying shorts for the pool, beach or holiday.', spec: 'Usually 100% polyester or polyamide, sometimes with a little elastane. A mesh lining and a drawstring waist are common.' },
+          { name: 'Swimsuit or bikini', essential: false, for: 'women', desc: 'For swimming and holidays.', spec: 'Polyamide or polyester with elastane (often 10–25%). Polyester holds up better to chlorine. A lined front helps stop it turning see-through when wet.' }
         ]
       },
       {
