@@ -1,210 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f5f1ea">
+<meta name="description" content="Check a garment's fabric before you buy it. Buy less. Choose well. Make it last.">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Atelier">
-<title>Atelier — Capsule Wardrobe Guide</title>
+<meta name="apple-mobile-web-app-title" content="Fabric Companion">
+<title>The Fabric Companion</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
- 
+
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="masthead">
   <div class="masthead-inner">
-    <div class="dateline" id="dateline"></div>
-    <h1 class="wordmark">Atelier</h1>
-    <div class="tagline">A Guide to Considered Dressing</div>
+    <p class="wordmark"><span class="wm-the">The</span> Fabric Companion</p>
+    <p class="tagline">Buy less. Choose well. Make it last.</p>
   </div>
 </header>
- 
-<div class="tabs-wrap">
-<nav class="tabs" role="tablist">
-  <button class="tab active" data-tab="check" role="tab">Check</button>
-  <button class="tab" data-tab="saved" role="tab">Saved</button>
-  <button class="tab" data-tab="materials" role="tab">Materials</button>
-  <button class="tab" data-tab="fibres" role="tab">Fibres</button>
-  <button class="tab" data-tab="touch" role="tab">Touch</button>
-  <button class="tab" data-tab="capsule" role="tab">Capsule</button>
-  <button class="tab" data-tab="checklist" role="tab">Inventory</button>
-  <button class="tab" data-tab="brands" role="tab">Brands</button>
-  <button class="tab" data-tab="care" role="tab">Care</button>
-  <button class="tab" data-tab="shopping" role="tab">Rules</button>
-</nav>
-</div>
- 
-<main>
- 
-<!-- ============ TAB 1: SHOPPING CHECK ============ -->
-<section class="tab-panel active" id="check">
-  <div class="section-header">
-    <span class="overline">Tool 01</span>
-    <h2 class="section-title">The Fabric Check</h2>
-    <p class="lede">Standing in the shop? Paste the composition from the label. Get an instant verdict before you buy.</p>
-  </div>
- 
-  <div class="check-tool">
-    <label class="field-label">Who's it for?</label>
-    <div class="gender-tabs" role="tablist">
-      <button type="button" class="gender-btn active" data-gender="all" role="tab">All</button>
-      <button type="button" class="gender-btn" data-gender="women" role="tab">Women</button>
-      <button type="button" class="gender-btn" data-gender="men" role="tab">Men</button>
-    </div>
- 
+
+<main id="main">
+
+<!-- ============ CHECK ============ -->
+<section class="view" id="v-check" aria-labelledby="check-title">
+  <h1 class="view-title" id="check-title">Fabric Check</h1>
+  <p class="view-lede">Enter the composition from the label or product page. Get a quick answer before you buy.</p>
+
+  <form class="check-tool" id="check-form" novalidate>
+    <fieldset class="seg">
+      <legend class="field-label">Where are you shopping?</legend>
+      <div class="seg-row">
+        <label class="seg-opt"><input type="radio" name="mode" value="shop" checked><span>In a shop</span></label>
+        <label class="seg-opt"><input type="radio" name="mode" value="online"><span>Online</span></label>
+      </div>
+    </fieldset>
+
     <label for="garment-type" class="field-label">What is it?</label>
     <select id="garment-type" class="select-input">
-      <option value="">Choose a category…</option>
+      <option value="">Choose a garment…</option>
     </select>
- 
-    <label for="composition-input" class="field-label">Paste the composition</label>
-    <input type="text" id="composition-input" class="text-input" placeholder="e.g. 98% cotton, 2% elastane">
-    <div class="hint">Tip: photograph the care label so you have it for later.</div>
- 
+
+    <label for="composition-input" class="field-label">Composition</label>
+    <textarea id="composition-input" class="text-input" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 75% wool, 25% polyamide"></textarea>
+    <p class="hint">Include the lining if it's listed, e.g. "Shell: 80% wool, 20% polyamide. Lining: 100% viscose".</p>
+
+    <button type="submit" id="check-btn" class="primary-btn">Check fabric</button>
     <div class="examples">
-      <span class="examples-label">Try one</span>
+      <span class="examples-label">Or try an example</span>
       <div class="example-chips">
-        <button type="button" class="example-chip" data-fill="98% cotton, 2% elastane">98% cotton, 2% elastane</button>
-        <button type="button" class="example-chip" data-fill="100% linen">100% linen</button>
-        <button type="button" class="example-chip" data-fill="80% wool, 20% polyester">80% wool, 20% polyester</button>
-        <button type="button" class="example-chip" data-fill="100% polyester">100% polyester</button>
-        <button type="button" class="example-chip" data-fill="55% linen, 45% cotton">55% linen, 45% cotton</button>
+        <button type="button" class="example-chip" data-garment="jeans" data-fill="98% cotton, 2% elastane">Jeans · 98% cotton, 2% elastane</button>
+        <button type="button" class="example-chip" data-garment="jumper" data-fill="70% wool, 30% acrylic">Jumper · 70% wool, 30% acrylic</button>
+        <button type="button" class="example-chip" data-garment="coat" data-fill="Shell: 75% wool, 25% polyamide. Lining: 100% polyester">Coat · wool shell, polyester lining</button>
+        <button type="button" class="example-chip" data-garment="activewear" data-fill="88% polyester, 12% elastane">Activewear · 88% polyester, 12% elastane</button>
       </div>
     </div>
- 
-    <button id="check-btn" class="primary-btn">Analyse</button>
- 
-    <div id="check-result" class="result-card"></div>
-  </div>
+
+  </form>
+
+  <div id="check-result" class="result" aria-live="polite"></div>
 </section>
- 
-<!-- ============ TAB: SAVED FINDS ============ -->
-<section class="tab-panel" id="saved">
-  <div class="section-header">
-    <span class="overline">Your Finds</span>
-    <h2 class="section-title">Saved for Later</h2>
-    <p class="lede">The pieces you're considering. Add notes, revisit before committing.</p>
+
+<!-- ============ LIBRARY ============ -->
+<section class="view" id="v-library" aria-labelledby="library-title" hidden>
+  <h1 class="view-title" id="library-title">Library</h1>
+  <p class="view-lede">What fibres are, how they behave, and how to look after them.</p>
+  <div class="chips" role="group" aria-label="Library topics">
+    <button type="button" class="chip" data-sub="lib-fibres" aria-pressed="true">Fibres</button>
+    <button type="button" class="chip" data-sub="lib-care" aria-pressed="false">Care</button>
+    <button type="button" class="chip" data-sub="lib-symbols" aria-pressed="false">Care symbols</button>
+    <button type="button" class="chip" data-sub="lib-privacy" aria-pressed="false">Privacy</button>
   </div>
+  <div class="sub" id="lib-fibres"></div>
+  <div class="sub" id="lib-care" hidden></div>
+  <div class="sub" id="lib-symbols" hidden></div>
+  <div class="sub" id="lib-privacy" hidden></div>
+  <p class="soon">Coming soon: certifications, chemical finishes and sustainability guides.</p>
+</section>
+
+<!-- ============ WARDROBE ============ -->
+<section class="view" id="v-wardrobe" aria-labelledby="wardrobe-title" hidden>
+  <h1 class="view-title" id="wardrobe-title">Wardrobe</h1>
+  <p class="view-lede">A timeless capsule, season by season. Tick what you already own, so you only shop for real gaps.</p>
+  <div class="chips" role="group" aria-label="Seasons" id="season-chips"></div>
+  <p class="owned-count" id="owned-count"></p>
+  <div id="capsule-content"></div>
+  <button type="button" id="reset-checklist" class="ghost-btn">Clear all ticks</button>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="view" id="v-shop" aria-labelledby="shop-title" hidden>
+  <h1 class="view-title" id="shop-title">Shop</h1>
+  <p class="view-lede">How to judge a garment before you buy it, in a shop or online.</p>
+  <div class="chips" role="group" aria-label="Shopping topics">
+    <button type="button" class="chip" data-sub="shop-guides" aria-pressed="true">By garment</button>
+    <button type="button" class="chip" data-sub="shop-online" aria-pressed="false">Buying online</button>
+    <button type="button" class="chip" data-sub="shop-tests" aria-pressed="false">Hands-on checks</button>
+    <button type="button" class="chip" data-sub="shop-rules" aria-pressed="false">Principles</button>
+  </div>
+  <div class="sub" id="shop-guides"></div>
+  <div class="sub" id="shop-online" hidden></div>
+  <div class="sub" id="shop-tests" hidden></div>
+  <div class="sub" id="shop-rules" hidden></div>
+</section>
+
+<!-- ============ SAVED ============ -->
+<section class="view" id="v-saved" aria-labelledby="saved-title" hidden>
+  <h1 class="view-title" id="saved-title">Saved</h1>
+  <p class="view-lede">Pieces you're considering. Revisit before you commit.</p>
   <div id="saved-list" class="saved-list"></div>
+  <div class="storage-note">
+    <p><strong>Your saved finds stay on this device only.</strong> They aren't backed up. Clearing browser data, private browsing or a new phone will lose them, and some browsers clear data for sites you haven't opened in a while. Export a copy to keep them safe.</p>
+    <div class="btn-row">
+      <button type="button" id="export-btn" class="ghost-btn">Export my data</button>
+      <label class="ghost-btn file-btn">Import<input type="file" id="import-file" accept="application/json,.json"></label>
+    </div>
+    <p id="io-msg" class="io-msg" role="status"></p>
+  </div>
 </section>
- 
-<!-- ============ TAB 2: MATERIALS GUIDE ============ -->
-<section class="tab-panel" id="materials">
-  <div class="section-header">
-    <span class="overline">Tool 02</span>
-    <h2 class="section-title">Material Atlas</h2>
-    <p class="lede">What to look for, by category. Tap a card to expand.</p>
-  </div>
-  <div id="materials-list" class="materials-list"></div>
-</section>
- 
-<!-- ============ TAB: FIBRE INDEX ============ -->
-<section class="tab-panel" id="fibres">
-  <div class="section-header">
-    <span class="overline">Reference</span>
-    <h2 class="section-title">The Fibre Index</h2>
-    <p class="lede">Every fibre, honestly assessed — what it is, what it does well, and where it lets you down.</p>
-  </div>
-  <div id="fibres-list" class="care-list"></div>
-</section>
- 
-<!-- ============ TAB: HAND-FEEL TESTS ============ -->
-<section class="tab-panel" id="touch">
-  <div class="section-header">
-    <span class="overline">In the Shop</span>
-    <h2 class="section-title">Beyond the Label</h2>
-    <p class="lede">Physical tests when the label isn't enough — or when you suspect it lies.</p>
-  </div>
-  <div id="touch-list" class="touch-list"></div>
-</section>
- 
-<!-- ============ TAB 3: CAPSULE WARDROBE ============ -->
-<section class="tab-panel" id="capsule">
-  <div class="section-header">
-    <span class="overline">Tool 03</span>
-    <h2 class="section-title">The Four-Season Capsule</h2>
-    <p class="lede">Classic, timeless, Parisian. Built around neutrals so everything works with everything.</p>
-  </div>
- 
-  <div class="season-tabs">
-    <button class="season-btn active" data-season="foundation">Foundation</button>
-    <button class="season-btn" data-season="spring">Spring</button>
-    <button class="season-btn" data-season="summer">Summer</button>
-    <button class="season-btn" data-season="autumn">Autumn</button>
-    <button class="season-btn" data-season="winter">Winter</button>
-  </div>
- 
-  <div id="capsule-content" class="capsule-content"></div>
-</section>
- 
-<!-- ============ TAB 4: CHECKLIST ============ -->
-<section class="tab-panel" id="checklist">
-  <div class="section-header">
-    <span class="overline">Tool 04</span>
-    <h2 class="section-title">Your Wardrobe Inventory</h2>
-    <p class="lede">Tick what you already own. See what's left to build the complete capsule. Saves automatically.</p>
-  </div>
- 
-  <div class="progress-bar">
-    <div class="progress-fill" id="progress-fill"></div>
-    <div class="progress-text" id="progress-text">0 of 0 owned</div>
-  </div>
- 
-  <div id="checklist-content" class="checklist-content"></div>
- 
-  <button id="reset-checklist" class="ghost-btn">Reset checklist</button>
-</section>
- 
-<!-- ============ TAB: BRANDS ============ -->
-<section class="tab-panel" id="brands">
-  <div class="section-header">
-    <span class="overline">Where to Shop</span>
-    <h2 class="section-title">The Brand Atlas</h2>
-    <p class="lede">UK mid-range. What each brand does well, what to watch for, when to buy.</p>
-  </div>
-  <div id="brands-list" class="brands-list"></div>
-</section>
- 
-<!-- ============ TAB: CARE ============ -->
-<section class="tab-panel" id="care">
-  <div class="section-header">
-    <span class="overline">Make it Last</span>
-    <h2 class="section-title">The Care Manual</h2>
-    <p class="lede">A good care routine doubles a wardrobe's lifespan. Per fibre, what actually matters.</p>
-  </div>
- 
-  <div class="symbol-key">
-    <div class="symbol-key-title">Reading the Care Label</div>
-    <div class="symbol-key-intro">The symbols found on every care label, decoded. A crossed-out symbol always means "don't".</div>
-    <div id="care-symbols"></div>
-  </div>
- 
-  <div id="care-list" class="care-list"></div>
-</section>
- 
-<!-- ============ TAB 5: SHOPPING NOTES ============ -->
-<section class="tab-panel" id="shopping">
-  <div class="section-header">
-    <span class="overline">Tool 05</span>
-    <h2 class="section-title">The Rules of Acquiring</h2>
-    <p class="lede">How to shop a capsule without breaking it — or your budget.</p>
-  </div>
-  <div id="rules-content" class="rules-content"></div>
-</section>
- 
+
 </main>
- 
-<footer>
-  <div class="footer-line"></div>
-  <p>Made for the long game — buy less, choose well, make it last.</p>
-  <p style="font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-top: 0.75rem;">Version 1.9 · care-label decoder · July 2026</p>
+
+<footer class="site-footer">
+  <p>Guidance only. A fabric label can't show how well a garment is made, which chemicals were used or how ethically it was produced.</p>
+  <p><a href="#library" data-open-sub="lib-privacy">Privacy</a><span id="feedback-link-wrap" hidden> · <a id="feedback-link" href="#" target="_blank" rel="noopener">Send feedback</a></span> · Version 3.0</p>
 </footer>
- 
-<script src="data.js"></script>
+
+<nav class="bottom-nav" aria-label="Main">
+  <a href="#check" class="nav-item" data-view="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Check</span></a>
+  <a href="#library" class="nav-item" data-view="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/></svg><span>Library</span></a>
+  <a href="#wardrobe" class="nav-item" data-view="wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8 1.8c-.8 0-1.8.6-1.8 1.6"/><path d="M12 10l8.5 6.5a1 1 0 0 1-.6 1.8H4.1a1 1 0 0 1-.6-1.8z"/></svg><span>Wardrobe</span></a>
+  <a href="#shop" class="nav-item" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a>
+  <a href="#saved" class="nav-item" data-view="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved</span></a>
+</nav>
+
+<script src="config.js"></script>
+<script src="fibres.js"></script>
+<script src="rules.js"></script>
+<script src="guides.js"></script>
 <script src="app.js"></script>
+<script>
+  // Offline support: register the service worker (see sw.js)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
 </body>
 </html>
