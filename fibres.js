@@ -50,13 +50,14 @@ const FIBRES = {
   triacetate:         { name: 'Triacetate', family: 'regenerated', role: 'Drape and sheen, with better crease resistance than acetate.' },
   polyester:          { name: 'Polyester', family: 'synthetic', role: 'Strength, shape retention and quick drying; absorbs little moisture.' },
   recycled_polyester: { name: 'Recycled polyester', family: 'synthetic', role: 'Polyester made from recycled material; it performs like polyester.' },
-  polyamide:          { name: 'Polyamide (nylon)', family: 'synthetic', role: 'Strength and resistance to rubbing; often added so wool and socks last longer.' },
+  polyamide:          { name: 'Polyamide (nylon)', family: 'synthetic', role: 'Strong and resists rubbing. Used on its own for shells, swimwear and hosiery, and blended into wool and socks to help them last.' },
   recycled_polyamide: { name: 'Recycled polyamide', family: 'synthetic', role: 'Polyamide made from recycled material; it performs like polyamide.' },
   acrylic:            { name: 'Acrylic', family: 'synthetic', role: 'Wool-like softness and warmth at low cost; prone to pilling.' },
   polypropylene:      { name: 'Polypropylene', family: 'synthetic', role: 'Very light and quick-drying; used in base layers and sportswear.' },
   elastomultiester:   { name: 'Elastomultiester', family: 'synthetic', role: 'Gentle stretch and recovery from a polyester-type fibre. Legally a different fibre from elastane.' },
   polyurethane:       { name: 'Polyurethane (PU)', family: 'synthetic', role: 'Often a coating, as on faux leather. A small amount in stretch fabric may provide stretch.' },
   elastane:           { name: 'Elastane', family: 'stretch', role: 'Stretch and recovery, even at a few per cent.' },
+  leather:            { name: 'Leather', family: 'other', role: 'Animal hide, not a textile fibre. Durability depends on the type, such as full-grain or bonded.' },
   metallic:           { name: 'Metallic fibre', family: 'other', role: 'Decorative sparkle, usually a small amount.' },
   other:              { name: 'Other fibres', family: 'other', role: 'Labelling rules allow small amounts of mixed or unlisted fibres to be grouped as "other fibres".' }
 };
@@ -64,6 +65,10 @@ const FIBRES = {
 // What people actually type or see on labels -> fibre key above.
 // Trade names (Tencel, Lycra, Ecovero...) map to the generic fibre.
 const FIBRE_ALIASES = {
+  // Fibre codes printed on some labels (e.g. "CO 100%", "PES 65%").
+  'co': 'cotton', 'pes': 'polyester', 'pa': 'polyamide', 'el': 'elastane', 'ea': 'elastane',
+  'wo': 'wool', 'wv': 'wool', 'cv': 'viscose', 'vi': 'viscose', 'cmd': 'modal',
+  'cly': 'lyocell', 'li': 'linen', 'pan': 'acrylic', 'ws': 'cashmere',
   'cotton': 'cotton', 'coton': 'cotton', 'baumwolle': 'cotton', 'algodon': 'cotton', 'algodón': 'cotton',
   'organic cotton': 'organic_cotton', 'recycled cotton': 'cotton', 'combed cotton': 'cotton',
   'pima': 'pima_cotton', 'pima cotton': 'pima_cotton', 'supima': 'supima_cotton', 'supima cotton': 'supima_cotton',
@@ -87,6 +92,8 @@ const FIBRE_ALIASES = {
   'elastomultiester': 'elastomultiester', 'elasterell-p': 'elastomultiester', 't400': 'elastomultiester',
   'polyurethane': 'polyurethane', 'pu': 'polyurethane',
   'elastane': 'elastane', 'spandex': 'elastane', 'lycra': 'elastane', 'elasthane': 'elastane', 'elastan': 'elastane',
+  'leather': 'leather', 'genuine leather': 'leather', 'real leather': 'leather', 'cow leather': 'leather', 'lamb leather': 'leather', 'lambskin': 'leather', 'cowhide': 'leather', 'suede': 'leather', 'nubuck': 'leather', 'sheepskin': 'leather', 'bonded leather': 'leather',
+  'faux leather': 'polyurethane', 'vegan leather': 'polyurethane', 'pu leather': 'polyurethane', 'leatherette': 'polyurethane', 'faux suede': 'polyester', 'pvc': 'polyurethane',
   'metallic': 'metallic', 'metallic fibre': 'metallic', 'metallic fiber': 'metallic', 'metallised fibre': 'metallic', 'lurex': 'metallic',
   'other': 'other', 'other fibres': 'other', 'other fibers': 'other', 'other fibre': 'other', 'other fiber': 'other'
 };
@@ -96,7 +103,13 @@ const ALIAS_NOTES = {
   'bamboo': '"Bamboo" fabric is almost always viscose made from bamboo pulp, so it is read here as viscose.',
   'modacrylic': 'Modacrylic is a separate fibre from acrylic but similar in use; it is read here as acrylic.',
   'recycled cotton': 'Recycled cotton is read as cotton. Recycled fibres are often shorter, so it is usually blended with other fibres for strength.',
-  'pu': 'PU (polyurethane) on a garment is often a coating, as on faux leather.'
+  'pu': 'PU (polyurethane) on a garment is often a coating, as on faux leather.',
+  'faux leather': 'Faux leather is usually a polyurethane (or sometimes PVC) coating on a fabric backing, so it is read here as polyurethane.',
+  'vegan leather': '"Vegan leather" is usually a polyurethane (or sometimes PVC) coating on a fabric backing, so it is read here as polyurethane.',
+  'pvc': 'PVC is a different plastic from polyurethane but is used in a similar way for faux leather; it is read here as polyurethane.',
+  'faux suede': 'Faux suede is usually a brushed polyester fabric.',
+  'bonded leather': 'Bonded leather is made from leather scraps and binders, and is much less durable than full-grain leather.',
+  'suede': 'Suede is the brushed underside of leather.'
 };
 
 // Fibres are also grouped so rules can say 'wool >= 50' for all wools.
@@ -109,7 +122,8 @@ const FIBRE_GROUPS = {
   smooth_regen: ['lyocell', 'modal', 'cupro'],
   any_polyester: ['polyester', 'recycled_polyester'],
   nylon: ['polyamide', 'recycled_polyamide'],
-  filling: ['down', 'feather']
+  filling: ['down', 'feather'],
+  leathers: ['leather']
 };
 
 

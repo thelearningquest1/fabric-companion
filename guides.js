@@ -6,381 +6,431 @@
 // ============================================
 
 // ---------- MATERIAL GUIDES BY GARMENT ----------
+// Every claim here is a general expectation, not a guarantee. Keep the tone
+// even-handed: say what a fibre does well and what to watch for, rather than
+// calling any fibre good or bad.
 const MATERIAL_GUIDES = {
   tshirt: {
-    name: 'T-shirts & Basic Tops',
+    name: 'T-shirts, tops & polos',
     sub: 'The everyday foundation',
     ideal: [
-      '<strong>100% cotton</strong> — particularly Pima, Supima or combed cotton. Holds shape, breathes, wears beautifully.',
-      '<strong>Cotton + 3–5% elastane</strong> — for fitted tees that need to hug without bagging at the neck.',
-      '<strong>100% linen</strong> — for summer; relaxed elegance, gets softer with washing.',
-      '<strong>Modal or Tencel blends</strong> (with cotton) — silky drape, more luxurious than pure cotton.',
-      '<strong>Silk</strong> — for elevated camis and shell tops under blazers.'
+      '<strong>100% cotton</strong>: breathable, absorbent and easy to wash. Longer-staple cottons (such as Pima or Supima, or "combed" cotton) tend to feel smoother and pill less.',
+      '<strong>Cotton + 3–5% elastane</strong>: for fitted tees that need to hug and recover.',
+      '<strong>Cotton with modal or lyocell</strong>: a softer, drapier feel.',
+      '<strong>Cotton–polyester blends</strong>: dry faster and crease less; common in polos and sportier tees.',
+      '<strong>Linen</strong>: for summer; creases easily and softens with washing.'
     ],
-    weight_note: 'For longevity, look for tees described as <strong>"heavyweight"</strong> or above <strong>180gsm</strong>. Very light, see-through tees tend to thin out and lose shape sooner. (gsm = grams per square metre; online listings sometimes give it.)',
+    weight_note: 'Heavier jersey usually lasts longer and is less see-through. Some listings give the weight in gsm (grams per square metre): roughly 180gsm and above is a heavier tee. For polos, a firm, flat collar and neat placket are good signs.',
     avoid: [
-      '<strong>Anything over 20% polyester</strong> — traps odour, pills, looks plasticky.',
-      '<strong>Viscose or rayon as the main fibre</strong> — drapes nicely off the rack but loses shape and shrinks.',
-      '<strong>Acrylic in tops</strong> — almost always feels cheap and pills within weeks.'
+      '<strong>High polyester content</strong>: dries fast and holds shape, but breathes less and can hold on to odour.',
+      '<strong>Viscose as the main fibre</strong>: drapes well but can shrink or lose shape if washed warm.',
+      '<strong>Very thin, see-through jersey</strong>: tends to twist and lose shape sooner.'
     ]
   },
   jeans: {
     name: 'Jeans',
-    sub: 'For curvy thighs & legs — stretch matters',
+    sub: 'Stretch and recovery matter',
     ideal: [
-      '<strong>98% cotton, 2% elastane</strong> — the goldilocks for tighter rigid-looking jeans that still let you sit down.',
-      '<strong>92–95% cotton, 4–6% elastane, 1–2% polyester</strong> — for skinny or "shaping" jeans where the small polyester helps recovery (stops them bagging at the knee).',
-      '<strong>Cotton + lyocell + elastane</strong> — premium denim, softer hand, less stiff break-in.',
-      '<strong>100% cotton rigid denim</strong> — for relaxed/wide-leg cuts only. Will stretch to your body but won\'t recover, so size carefully.'
+      '<strong>98–99% cotton, 1–2% elastane</strong>: looks like classic denim with a little give.',
+      '<strong>92–95% cotton, 4–6% elastane, plus some polyester</strong>: for skinny or close-fitting styles; the polyester can help the stretch recover.',
+      '<strong>Cotton + lyocell (± elastane)</strong>: softer and drapier than all-cotton denim.',
+      '<strong>100% cotton rigid denim</strong>: very durable; gives a little with wear but does not spring back, so size carefully.'
     ],
-    weight_note: 'For curvier figures: denim described as <strong>"power stretch"</strong> or <strong>"sculpting"</strong> usually has a higher elastane plus polyester blend for recovery. As a rough guide, mid-weight denim (around <strong>11–13oz</strong>, if the listing gives it) holds its shape well.',
+    weight_note: 'If the listing gives a weight, around <strong>11–14oz</strong> is mid-weight denim and generally holds its shape well. Lighter denim is cooler but wears through sooner.',
     avoid: [
-      '<strong>Below 2% elastane in skinny styles</strong> — will dig in and feel rigid.',
-      '<strong>Above 8% elastane</strong> — feels like jeggings, distorts shape, sags fast.',
-      '<strong>"Soft denim" with 30%+ polyester</strong> — usually a sign of cheap construction.'
+      '<strong>A lot of elastane (roughly 6% and up)</strong>: very comfortable, but the stretch can wear out and bag at the knees.',
+      '<strong>No recovery</strong>: if stretched fabric doesn\'t spring back in the shop, it is likely to bag.',
+      '<strong>Very light, thin denim</strong>: can wear through at the thighs sooner.'
     ]
   },
   trousers: {
-    name: 'Tailored Trousers',
-    sub: 'Smart, structured, polished',
+    name: 'Trousers',
+    sub: 'Tailored and casual',
     ideal: [
-      '<strong>Wool or wool blend (60%+ wool)</strong> — the classic. Drapes beautifully, holds a crease, ages well. Look for "tropical wool" or "Super 100s/110s" for year-round wear.',
-      '<strong>Wool + 2–4% elastane</strong> — for fitted tailored cuts.',
-      '<strong>Cotton + elastane</strong> (chinos, cigarette pants) — cotton 96–98%, elastane 2–4%.',
-      '<strong>Linen or linen-cotton</strong> — for summer trousers; expect creasing as part of the charm.',
-      '<strong>Lyocell/Tencel blends</strong> — modern alternative with drape, less wrinkle.'
+      '<strong>Wool or wool-rich blends</strong>: drape well, hold a crease and recover from creasing.',
+      '<strong>Wool–polyester blends</strong>: easier care and more crease resistance; very common in suiting.',
+      '<strong>Cotton + 2–4% elastane</strong>: for chinos and casual trousers.',
+      '<strong>Linen or linen–cotton</strong>: cool for summer; expect creasing.',
+      '<strong>Lyocell blends</strong>: soft drape with fewer creases than viscose.'
     ],
-    weight_note: 'For trousers that hold shape on curvy figures, structure matters. <strong>Avoid pure stretch jersey "work trousers"</strong> from fast fashion — they look like leggings within months. A small synthetic addition (3–5% polyester) is actually fine and helps tailored trousers keep their line.',
+    weight_note: 'Hold the fabric up to the light: trousers you can see your hand through will usually lose shape sooner. Check the seat and inner thigh seams, where trousers wear first.',
     avoid: [
-      '<strong>100% polyester suit trousers</strong> — shiny, sweaty, look cheap.',
-      '<strong>Viscose-heavy "smart" trousers</strong> — wrinkle catastrophically, lose shape.',
-      '<strong>Anything thin enough to see your hand through</strong> — won\'t skim your shape.'
+      '<strong>All-polyester tailoring</strong>: durable and easy to wash, but can feel warm and look shiny over time.',
+      '<strong>Viscose-rich trousers</strong>: lovely drape, but crease easily and can bag at the knee.',
+      '<strong>Very thin stretch jersey sold as tailoring</strong>: comfortable, but tends to lose its sharp line.'
     ]
   },
   blazer: {
-    name: 'Blazers',
-    sub: 'The wardrobe workhorse',
+    name: 'Blazers, suits & waistcoats',
+    sub: 'Structure matters as much as fibre',
     ideal: [
-      '<strong>100% wool</strong> or <strong>wool 90%+ blend</strong> — the gold standard. Look for terms like "Italian wool," "Merino," "virgin wool."',
-      '<strong>Wool + viscose or cupro (lining)</strong> — fine. Lining should be cupro, viscose or silk, never polyester (sweat-trapping).',
-      '<strong>Linen blazers</strong> for summer — expect rumpled elegance.',
-      '<strong>Cotton sateen or stretch cotton blazers</strong> — fine for casual settings, won\'t have the structure of wool.',
-      '<strong>Wool + 2% elastane</strong> — for fitted, modern shapes.'
+      '<strong>Wool or wool-rich blends</strong>: the classic suiting fibre; drapes, breathes and recovers from creasing.',
+      '<strong>Wool + a little elastane</strong>: for a closer, more flexible fit.',
+      '<strong>Wool–polyester blends</strong>: more crease resistant and lower cost.',
+      '<strong>Linen or cotton</strong>: lighter, more casual summer tailoring.',
+      '<strong>Linings in cupro or viscose</strong>: breathe better than polyester linings; polyester linings are hard-wearing and slippery.'
     ],
-    weight_note: 'A blazer is where to spend most. The <strong>shoulder construction</strong> matters as much as the fabric. Look at the inside — quality blazers have a soft canvas or "half-canvas" construction (you can pinch and feel separate layers near the lapel), not only glued ("fused") stiffening, which can bubble over time.',
+    weight_note: 'Look inside if you can. Better jackets often have a "canvas" or "half-canvas" front (pinch near the lapel: you can feel a separate layer) rather than only glued ("fused") stiffening, which can bubble over time. Even, secure stitching at the shoulders and buttons is a good sign.',
     avoid: [
-      '<strong>Polyester blazers (above 30%)</strong> — sweaty, plasticky, never look refined.',
-      '<strong>Pure viscose blazers</strong> — drape but lose shape entirely.',
-      '<strong>Polyester linings</strong> — make the whole blazer feel cheap even if outer is wool.'
+      '<strong>Mostly polyester</strong>: hard-wearing and easy care, but less breathable and can look shiny.',
+      '<strong>Viscose-rich suiting</strong>: soft drape, but creases and can lose shape.',
+      '<strong>Puckered seams or bubbling fronts</strong>: signs of weaker construction, whatever the fibre.'
     ]
   },
   coat: {
-    name: 'Coats & Outerwear',
-    sub: 'Investment pieces, decade-long wear',
+    name: 'Coats',
+    sub: 'Pieces to keep for years',
     ideal: [
-      '<strong>100% wool</strong> (for wool/winter coats) — minimum 70% wool for proper warmth and drape.',
-      '<strong>Wool + cashmere blend</strong> (90% wool / 10% cashmere typical) — softer hand, slightly warmer, more luxurious.',
-      '<strong>100% camel hair</strong> or wool + camel — the iconic Parisian camel coat.',
-      '<strong>Cotton gabardine or cotton-blend</strong> — for trench coats. Classic gabardine is often 100% cotton; cotton–polyester blends are also common and the polyester adds water resistance and fewer creases.',
-      '<strong>Down + outer shell</strong> (for puffer/insulated) — minimum 600 fill power. Shell can be nylon or polyester (here durability matters more than breathability).'
+      '<strong>Wool-rich coats</strong> (around 70% wool or more): warm, breathable and drape well. Polyamide is often added for strength.',
+      '<strong>Wool with cashmere or alpaca</strong>: softer and warm, usually at a higher price.',
+      '<strong>Cotton gabardine or cotton–polyester</strong>: for trench and rain coats; polyester adds crease resistance and quick drying.',
+      '<strong>Polyester or polyamide shells</strong>: for rain jackets, where windproofing and water resistance matter more than breathability.'
     ],
-    weight_note: 'For a long-life winter coat: minimum <strong>500–700gsm</strong> wool fabric weight. The label may not say this, but you can feel it — the coat should have substantial heft. Length to <strong>mid-thigh or longer</strong> looks more elegant and gives more coverage.',
+    weight_note: 'You can\'t usually see fabric weight on the label, but in the shop a warm wool coat feels substantial. Online, look for "heavyweight" or "melton", and check reviews for warmth.',
     avoid: [
-      '<strong>"Wool blend" with less than 50% wool</strong> — usually means 30% wool, 50% polyester, 20% acrylic, which pills and feels stiff.',
-      '<strong>Pure acrylic "wool look" coats</strong> — they\'re everywhere on high streets, last one season.',
-      '<strong>Pure polyester puffers without proper insulation</strong> — cold, sweaty.'
+      '<strong>"Wool blend" with little wool</strong>: check the percentage; a low wool share with acrylic can pill and be less warm.',
+      '<strong>Acrylic-rich coats</strong>: affordable and light, but tend to pill where bags and arms rub.',
+      '<strong>Waterproof claims without detail</strong>: look for taped seams and a stated rating if you need real rain protection.'
+    ]
+  },
+  puffer: {
+    name: 'Puffers & gilets',
+    sub: 'The filling decides the warmth',
+    ideal: [
+      '<strong>Down filling</strong> (often written as e.g. "90% down, 10% feather"): very warm for its weight and packs small.',
+      '<strong>Synthetic filling</strong> (usually polyester): stays warmer when damp and is easy to wash, but is usually heavier for the same warmth.',
+      '<strong>Polyamide or polyester shells</strong>: light and wind resistant; a water-repellent finish helps protect the filling.'
+    ],
+    weight_note: 'For down, listings may give <strong>fill power</strong> (higher means loftier, warmer down for its weight) and <strong>fill weight</strong> (how much there is). Both matter: a high fill power with very little filling is not very warm. Responsible Down Standard (RDS) or similar certification covers animal welfare.',
+    avoid: [
+      '<strong>No filling listed</strong>: you can\'t judge warmth; check the inside label or ask.',
+      '<strong>A high feather share</strong>: feathers are heavier and less warm than down.',
+      '<strong>Feathers poking through, or uneven baffles</strong>: filling may leak or shift.'
     ]
   },
   jumper: {
-    name: 'Jumpers & Knitwear',
-    sub: 'Anti-bobble buying',
+    name: 'Jumpers & knitwear',
+    sub: 'Including knitted tops and dresses',
     ideal: [
-      '<strong>100% merino wool</strong> — fine, soft, doesn\'t itch, minimal pilling. The everyday wool.',
-      '<strong>100% lambswool</strong> — slightly chunkier feel, very durable, classic.',
-      '<strong>100% cashmere</strong> — luxurious but pills more (it\'s the short fibres). Choose 2-ply or thicker; single-ply pills fastest.',
-      '<strong>Wool + cashmere (70/30 or 80/20)</strong> — better pilling resistance than pure cashmere, still soft.',
-      '<strong>100% cotton</strong> — fine for spring/summer knits; minimal pilling.',
-      '<strong>Wool + silk + cashmere blends</strong> — premium, sleek surface, less pilling.'
+      '<strong>Merino or lambswool</strong>: warm, breathable and resilient.',
+      '<strong>Cashmere</strong>: very soft and warm; tends to pill, especially at first. Denser knits generally wear better.',
+      '<strong>Wool + a little polyamide</strong>: the polyamide adds strength, often used in knits that get more wear.',
+      '<strong>Cotton</strong>: for spring and summer knits; less warm and can stretch when wet.',
+      '<strong>Wool–acrylic or all-acrylic</strong>: affordable and easy to wash; more likely to pill.'
     ],
-    weight_note: 'PILLING RULE: pure natural fibres pill less than blends. <strong>The worst blends are wool + acrylic, or cashmere + acrylic.</strong> The short synthetic fibres tangle with the long wool ones and create bobbles fast. If you see "acrylic" anywhere on a knit, expect pilling. <strong>Ply matters too:</strong> 2-ply or 4-ply (the yarn is twisted from 2 or 4 strands) wears far better than single ply. Look for "2-ply cashmere" specifically.',
+    weight_note: 'Pilling depends on fibre, yarn and knit. Short, loosely twisted fibres and loose knits pill more. Tightly knitted, smooth yarns usually pill less. "2-ply" means the yarn is twisted from two strands and generally wears better than single-ply. Knitted dresses can stretch with their own weight, so check they spring back.',
     avoid: [
-      '<strong>Acrylic-rich blends</strong> — commonly associated with pilling, especially in soft, loosely knitted jumpers. Check the surface carefully.',
-      '<strong>Polyester knits</strong> — pill, look cheap, trap odour.',
-      '<strong>Very loose, fuzzy yarns ("brushed")</strong> — look gorgeous on the hanger, shed and pill almost immediately.',
-      '<strong>Single-ply cashmere from budget brands</strong> — won\'t last a season.'
+      '<strong>Fluffy, brushed or loosely knitted yarns</strong>: lovely feel, but tend to shed and pill.',
+      '<strong>Acrylic-rich blends</strong>: commonly associated with pilling; check the surface.',
+      '<strong>Fine knits you can see through</strong>: may need a layer underneath.'
     ]
   },
   shirt: {
-    name: 'Shirts & Blouses',
-    sub: 'The polish piece',
+    name: 'Shirts & blouses',
+    sub: 'Crisp or drapey',
     ideal: [
-      '<strong>100% cotton</strong> — particularly poplin, oxford, or sea island. Crisp, breathable, takes ironing.',
-      '<strong>Cotton + 2–3% elastane</strong> — for fitted shirts.',
-      '<strong>100% silk</strong> — for blouses. Hand-wash or dry-clean only; worth it.',
-      '<strong>Silk + cotton blends</strong> — easier to care for than pure silk.',
-      '<strong>Tencel/lyocell blouses</strong> — gorgeous drape, machine-washable, modern alternative to silk.'
+      '<strong>100% cotton</strong>: poplin, oxford or twill. Crisp, breathable and easy to iron.',
+      '<strong>Cotton + 2–3% elastane</strong>: for fitted shirts.',
+      '<strong>Silk</strong>: for blouses; beautiful drape but needs gentle care.',
+      '<strong>Lyocell or modal</strong>: soft drape, often easier to care for than silk.',
+      '<strong>Cotton–polyester</strong>: crease resistant and quick drying; less breathable.'
     ],
-    weight_note: 'For a white shirt that\'s opaque (not flashing your bra): look for <strong>poplin</strong> or <strong>twill</strong> rather than voile. Two-ply cotton is denser and wears longer than single-ply.',
+    weight_note: 'For a white shirt that isn\'t see-through, look for poplin or twill rather than voile. "Two-ply" cotton is denser and generally wears longer.',
     avoid: [
-      '<strong>Polyester "silk-look" blouses</strong> — sweat patches show immediately, no breathability.',
-      '<strong>100% viscose shirts</strong> — wrinkle terribly, shrink unpredictably.',
-      '<strong>Cheap shirts with synthetic interfacing</strong> at collars and cuffs — can bubble or pucker after washing.'
+      '<strong>Mostly polyester</strong>: easy care, but sweat shows more and it breathes less.',
+      '<strong>All-viscose shirts</strong>: soft drape, but crease easily and can shrink if washed warm.',
+      '<strong>Puckered collars and cuffs</strong>: a sign of weaker construction.'
     ]
   },
   dress: {
-    name: 'Dresses',
+    name: 'Dresses & skirts',
     sub: 'Day to evening',
     ideal: [
-      '<strong>100% silk</strong> — for slip dresses and elegant evening pieces.',
-      '<strong>Wool crepe or wool blends</strong> — for tailored work dresses.',
-      '<strong>Cotton sateen or cotton + small elastane</strong> — for structured day dresses.',
-      '<strong>Linen or linen-cotton</strong> — for summer dresses.',
-      '<strong>Lyocell or modal jersey</strong> — for casual day dresses with drape.'
+      '<strong>Cotton or cotton + a little elastane</strong>: for structured day wear.',
+      '<strong>Linen or linen–cotton</strong>: cool for summer; creases easily.',
+      '<strong>Lyocell, modal or viscose</strong>: soft drape; viscose needs gentler care.',
+      '<strong>Wool crepe or wool blends</strong>: for tailored work dresses and skirts.',
+      '<strong>Silk</strong>: for slip dresses and evening wear.',
+      '<strong>Polyester</strong>: holds pleats and prints well and resists creasing; less breathable.'
     ],
-    weight_note: 'For dresses that flatter curvier shapes, weight and structure trump everything. A thin clingy fabric magnifies; a substantial fabric with drape skims. <strong>Lined</strong> dresses (with a cupro or viscose lining) sit better.',
+    weight_note: 'Heavier fabrics with some body usually hang better and are less see-through. A lining (often cupro, viscose or polyester) helps a dress or skirt sit well.',
     avoid: [
-      '<strong>Pure polyester occasion dresses</strong> — common but suffocating; will smell after a single wear.',
-      '<strong>Bodycon in polyester/elastane</strong> — exhausting to wear, no breathability.',
-      '<strong>Viscose jersey day dresses</strong> — stretch out by lunchtime, look slept-in.'
+      '<strong>All-polyester in hot weather</strong>: can feel warm and clammy.',
+      '<strong>Thin viscose jersey</strong>: comfortable, but can stretch out and lose shape.',
+      '<strong>Faux leather (PU)</strong>: the coating can crack or peel; check fold lines.'
     ]
   },
-  skirt: {
-    name: 'Skirts',
-    sub: 'A neglected basic',
+  activewear: {
+    name: 'Activewear & leggings',
+    sub: 'Stretch, sweat and recovery',
     ideal: [
-      '<strong>Wool or wool blend</strong> — for tailored pencil and A-line skirts.',
-      '<strong>Cotton + small elastane</strong> — for fitted skirts.',
-      '<strong>Silk or silk-blend</strong> — for slip and bias-cut skirts.',
-      '<strong>Linen</strong> — for summer A-line and midi skirts.',
-      '<strong>Lyocell</strong> — modern, drapes like rayon but holds shape better.',
-      '<strong>Leather or suede</strong> — investment skirts; nothing else has that drape and longevity.'
+      '<strong>Polyester or polyamide + elastane</strong>: the usual mix; quick-drying and stretchy.',
+      '<strong>Merino</strong>: for base layers; resists odour and stays warm when damp.',
+      '<strong>Cotton + elastane</strong>: comfortable for yoga and lounging; holds sweat and dries slowly.'
     ],
-    weight_note: 'For pencil skirts on curvy figures: a stable fabric with <strong>1–3% elastane</strong> is ideal — gives without bagging.',
+    weight_note: 'For leggings, do a squat test in the changing room or at home: thin fabric can turn see-through when stretched. Flat seams help prevent rubbing.',
     avoid: [
-      '<strong>Pleated polyester midi skirts</strong> — pleats fall out, fabric clings statically.',
-      '<strong>Pure viscose skirts</strong> — drape lovely but stretch out at the seat.',
-      '<strong>Cheap faux leather (PU)</strong> — peels and cracks within a year.'
+      '<strong>Very thin, shiny fabric</strong>: can go see-through when stretched.',
+      '<strong>Hot washes and tumble drying</strong>: wear out elastane faster.',
+      '<strong>Fabric that doesn\'t spring back</strong>: will bag at the knees.'
+    ]
+  },
+  swim: {
+    name: 'Swimwear',
+    sub: 'Built for water',
+    ideal: [
+      '<strong>Polyamide + elastane</strong> (often 10–25% elastane): soft and very stretchy; the most common mix.',
+      '<strong>Polyester + elastane</strong>: generally holds up better to chlorine than polyamide.',
+      '<strong>Fabrics sold as "chlorine resistant"</strong>: worth it for regular pool swimming.'
+    ],
+    weight_note: 'Chlorine, sun cream, salt and heat all wear out elastane. Rinsing in cool fresh water after swimming and drying in the shade helps it last. A lined front helps prevent see-through when wet.',
+    avoid: [
+      '<strong>Cotton swimwear</strong>: soaks up water, sags and dries slowly.',
+      '<strong>Thin, unlined fabric</strong>: can turn see-through when wet or stretched.',
+      '<strong>Leaving it damp or wrapped up</strong>: shortens its life.'
+    ]
+  },
+  leather: {
+    name: 'Shoes, bags & belts',
+    sub: 'Leather grades and good alternatives',
+    idealTitle: 'Good choices',
+    ideal: [
+      '<strong>Full-grain leather</strong>: for formal shoes, boots, belts and everyday bags you plan to keep for years. Usually the most durable choice, and it can be polished and repaired.',
+      '<strong>Top-grain leather</strong>: smoother and more even, often a little cheaper. Durable, but usually less so than full-grain.',
+      '<strong>Canvas, mesh or knit</strong>: for trainers, summer shoes and casual bags. Lighter, cooler and often machine-washable.',
+      '<strong>Rubber soles and technical fabrics</strong>: for wet weather, walking and sport. Grip and waterproofing matter more than looks here.',
+      '<strong>Non-leather options</strong>: for vegan or lower-budget shoppers, look for a thick, flexible coating on a sturdy backing, or canvas, cork or recycled fabrics. Stitched soles and strong seams matter more than the material name.'
+    ],
+    weight_note: 'Leather is often the longest-lasting choice for formal shoes, belts and bags, but it is not always the best one. A good canvas trainer or a well-made non-leather bag can beat poor-quality leather. Judge the stitching, sole and hardware as well as the material.',
+    extra: `
+      <h2 class="mini">Leather words, in plain English</h2>
+      <ul class="plain">
+        <li><strong>Full-grain</strong>: the hide's outer surface left whole, with natural marks. The strongest and longest-lasting, and it softens and darkens with age. <span class="tag t-exp">General expectation</span></li>
+        <li><strong>Top-grain or corrected grain</strong>: the surface is sanded to even it out, then usually finished or coated. Neater and more stain-resistant, usually less durable. <span class="tag t-exp">General expectation</span></li>
+        <li><strong>Split and suede</strong>: the lower layers of the hide. Suede is soft but marks and stains more easily. <span class="tag t-exp">General expectation</span></li>
+        <li><strong>"Genuine leather"</strong>: means it is real leather, not that it is good leather. It is often used for lower grades, so look for a grade or ask. <span class="tag t-exp">General expectation</span></li>
+        <li><strong>Bonded leather</strong>: leather scraps mixed with binders and spread onto a backing. Under the European leather terminology standard, it must contain at least 50% leather fibre by weight. It is much less durable and can peel. <span class="tag t-fact">Standard</span></li>
+        <li><strong>Faux or "vegan" leather</strong>: usually a polyurethane (PU) or PVC coating on fabric. It is easy to wipe clean, but the coating can crack. <span class="tag t-exp">General expectation</span></li>
+      </ul>
+      <h2 class="mini">Reading a shoe label</h2>
+      <p>In the UK, shoes must show the main material (at least 80%) of the <strong>upper</strong>, the <strong>lining and sock</strong> and the <strong>outer sole</strong>, in words or small symbols. The four symbols mean leather, coated leather, textile and other. Shops must explain the symbols, and online sellers must too if they use them. <span class="tag t-fact">UK law</span></p>
+      <p class="small-note">Bags and belts have no equivalent rule, so check the product description or ask. "Coated leather" on a shoe means leather with a surface coating, which is common and fine, but it creases differently to uncoated leather.</p>
+      <p class="small-note">Sources: <a href="https://www.businesscompanion.info/node/459/printable/print" target="_blank" rel="noopener">Business Companion: footwear labelling</a> · <a href="https://www.legislation.gov.uk/uksi/1995/2489/made" target="_blank" rel="noopener">Footwear (Indication of Composition) Labelling Regulations 1995</a> · <a href="https://satra.com/spotlight/article.php?id=512" target="_blank" rel="noopener">SATRA: leather terminology (EN 15987)</a> · <a href="https://en.wikipedia.org/wiki/Bonded_leather" target="_blank" rel="noopener">Bonded leather</a> · <a href="https://www.heddels.com/?p=27353" target="_blank" rel="noopener">Heddels: leather grades</a>. Grade names like "full-grain" and "top-grain" are trade terms, not legal definitions, so their use varies between brands.</p>`,
+    avoid: [
+      '<strong>"Genuine leather" with no other detail</strong>: often a lower grade; check the price and feel.',
+      '<strong>Bonded leather</strong>: cheaper, but can peel within a few years.',
+      '<strong>Glued-only soles on expensive shoes</strong>: a stitched sole (such as Goodyear-welted or Blake-stitched) can usually be replaced.',
+      '<strong>Thin coatings that crease sharply when bent</strong>: likely to crack, whether leather or faux.'
     ]
   }
 };
 
 // ---------- CAPSULE WARDROBE ----------
+// Pieces are for everyone unless marked for: 'women' or for: 'men'.
+// The Wardrobe lets people show everything, or only the pieces for them.
+// Shoes, bags and belts are included with balanced notes on leather and alternatives.
 const CAPSULE = {
   foundation: {
-    intro: 'Your foundation wardrobe — the year-round pieces that anchor every season. Build these first.',
+    intro: 'Year-round pieces that work in every season. Build these first, then add seasonal layers.',
     categories: [
       {
-        name: 'Foundation Layers',
+        name: 'Tops',
         items: [
-          { name: 'White cotton t-shirt', essential: true, desc: 'Plain crew or v-neck. Two if budget allows.', spec: '100% cotton or 95% cotton + 5% elastane. Heavyweight (180gsm+).' },
-          { name: 'Black cotton t-shirt', essential: true, desc: 'The other half of the duo.', spec: '100% cotton or 95% cotton + 5% elastane.' },
-          { name: 'White poplin shirt', essential: true, desc: 'Worn open as a layer, buttoned with trousers, knotted with jeans.', spec: '100% cotton poplin, two-ply if possible.' },
-          { name: 'Silk or lyocell camisole', essential: false, desc: 'Under blazers, under knits, with high-waist trousers.', spec: '100% silk or Tencel/lyocell. Cream, black or nude.' },
-          { name: 'Striped Breton top', essential: false, desc: 'The Parisian classic. Long-sleeve, weight enough to wear alone.', spec: '100% cotton, mid-weight knit.' }
+          { name: 'White cotton t-shirt', essential: true, desc: 'Plain crew or v-neck. Two if budget allows.', spec: '100% cotton, or cotton with a little elastane. Heavier jersey (around 180gsm+) lasts longer.' },
+          { name: 'Dark cotton t-shirt', essential: true, desc: 'Black, navy or grey: the other half of the pair.', spec: '100% cotton, or cotton with a little elastane.' },
+          { name: 'White or pale blue cotton shirt', essential: true, desc: 'Worn open as a layer or buttoned under a jacket.', spec: '100% cotton poplin or oxford. Two-ply if possible.' },
+          { name: 'Polo shirt', essential: false, desc: 'Smarter than a tee, easier than a shirt.', spec: 'Cotton piqué, or cotton with some polyester for easier care.' },
+          { name: 'Striped long-sleeve top', essential: false, desc: 'Heavy enough to wear on its own.', spec: '100% cotton, mid-weight jersey.' },
+          { name: 'Silk or lyocell camisole', essential: false, for: 'women', desc: 'Under jackets and knits, or alone with trousers.', spec: '100% silk, or lyocell for easier care.' }
         ]
       },
       {
-        name: 'Foundation Bottoms',
+        name: 'Bottoms',
         items: [
-          { name: 'Dark indigo straight or slim jeans', essential: true, desc: 'Dress up with a blazer, down with a tee. The most-worn item in the wardrobe.', spec: '98% cotton + 2% elastane (straight) or 92% cotton + 6% elastane + 2% polyester (slim).' },
-          { name: 'Black tailored trousers', essential: true, desc: 'Cigarette or wide-leg, your call. Should hit at the ankle.', spec: 'Wool blend (60%+ wool) + elastane, OR cotton + elastane in a structured weave.' },
-          { name: 'Cream/ecru trousers', essential: false, desc: 'The Parisian alternative to navy. Wide-leg or cigarette.', spec: 'Wool, cotton-twill, or linen-blend depending on season.' }
+          { name: 'Dark indigo jeans', essential: true, desc: 'Straight or slim. Dress them up with a jacket or down with a tee.', spec: '98–99% cotton with 1–2% elastane, or 100% cotton for a classic rigid feel.' },
+          { name: 'Tailored trousers', essential: true, desc: 'Black, navy or grey. The smart option for work and occasions.', spec: 'Wool or wool-rich blend, or cotton with a little elastane in a firm weave.' },
+          { name: 'Chinos or casual trousers', essential: false, desc: 'Stone, khaki or navy. Between jeans and tailoring.', spec: 'Cotton twill, with up to about 3% elastane for comfort.' }
         ]
       },
       {
-        name: 'Foundation Tailoring',
+        name: 'Tailoring',
         items: [
-          { name: 'Black or navy blazer', essential: true, desc: 'Single-breasted, slightly oversized or cropped — your shape. The one piece that elevates everything.', spec: 'Wool 90%+ with cupro/viscose lining (NOT polyester lining). Half-canvas construction if possible.' },
-          { name: 'Tailored shirtdress', essential: false, desc: 'Belt it, layer over jeans, wear alone. Most versatile dress shape.', spec: 'Cotton poplin or sateen, possibly with small elastane.' }
+          { name: 'Navy or dark blazer', essential: true, desc: 'Single-breasted. Lifts jeans, chinos or tailored trousers.', spec: 'Wool or a wool-rich blend. A cupro or viscose lining breathes better than polyester. Half-canvas construction if possible.' },
+          { name: 'Suit', essential: false, desc: 'For interviews, weddings and formal work. The jacket can double as a blazer.', spec: 'Wool or wool-rich blend; a mid-weight wool works across most seasons.' }
         ]
       },
       {
-        name: 'Foundation Footwear',
+        name: 'Dresses',
         items: [
-          { name: 'White leather trainers', essential: true, desc: 'Minimal and low-profile.', spec: 'Full-grain leather upper. Not "leather look" / PU.' },
-          { name: 'Black leather ankle boots', essential: true, desc: 'Block heel, pointed or almond toe. Year-round.', spec: 'Full-grain leather upper, leather or rubber sole.' },
-          { name: 'Ballet flats or loafers', essential: true, desc: 'For tailored looks, work, summer.', spec: 'Full-grain leather.' },
-          { name: 'Leather handbag (medium)', essential: true, desc: 'Structured, dark brown or black. Carries you through everything.', spec: 'Full-grain or top-grain leather. Worth saving for one good one.' }
+          { name: 'Shirt dress', essential: false, for: 'women', desc: 'Belted, layered over jeans or worn alone.', spec: 'Cotton poplin or sateen, possibly with a little elastane.' }
         ]
       },
       {
-        name: 'Foundation Accessories',
+        name: 'Underwear & basics',
         items: [
-          { name: 'Slim leather belt (black)', essential: true, desc: 'Plain buckle, dress weight.', spec: 'Full-grain leather.' },
-          { name: 'Slim leather belt (brown/tan)', essential: false, desc: 'For warmer outfits.', spec: 'Full-grain leather.' },
-          { name: 'Silk scarf', essential: false, desc: 'The Parisian flourish. Worn at the neck, on the bag, in the hair.', spec: '100% silk twill.' },
-          { name: 'Gold-tone everyday earrings', essential: false, desc: 'Small hoops or studs. Worn daily.', spec: 'Solid gold-plated or vermeil; not flash-plated.' },
-          { name: 'Watch or delicate bracelet', essential: false, desc: 'A small wrist anchor.', spec: 'Metal or leather strap.' }
+          { name: 'Everyday underwear', essential: true, desc: 'Comfortable, breathable basics you replace regularly.', spec: 'Mostly cotton, or modal/lyocell with a little elastane for softness and stretch.' },
+          { name: 'Everyday socks', essential: true, desc: 'A small set in one or two colours, so they pair easily.', spec: 'Cotton or wool with some polyamide for strength, plus a little elastane.' },
+          { name: 'Everyday bra', essential: false, for: 'women', desc: 'A smooth one that works under t-shirts.', spec: 'Polyamide or polyester with elastane for support, or cotton for softness.' }
+        ]
+      },
+      {
+        name: 'Shoes',
+        items: [
+          { name: 'Everyday trainers', essential: true, desc: 'Clean, simple and comfortable for daily wear.', spec: 'Leather uppers usually last longer and are easy to wipe clean; canvas or knit uppers are lighter and cooler. Check the sole is stitched or firmly bonded.' },
+          { name: 'Smart shoes', essential: true, desc: 'Derbies, Oxfords, loafers or smart flats for work and occasions.', spec: 'Full-grain leather lasts longest and can be polished and resoled. Look for a stitched sole if your budget allows. Good non-leather versions exist for vegan shoppers.' },
+          { name: 'Ankle boots', essential: false, desc: 'Chelsea, desert or lace-up. Work with jeans and trousers.', spec: 'Full-grain leather or suede (suede marks more easily). Rubber soles grip better in the wet than leather soles.' },
+          { name: 'Ballet flats', essential: false, for: 'women', desc: 'For tailored looks and warmer days.', spec: 'Soft leather, or a well-made non-leather alternative. Check the sole is not paper-thin.' }
+        ]
+      },
+      {
+        name: 'Bags & accessories',
+        items: [
+          { name: 'Everyday bag', essential: true, desc: 'A backpack, tote, crossbody or messenger you use most days.', spec: 'Full- or top-grain leather lasts longest for a structured bag. Waxed canvas, heavy canvas or nylon is lighter and better in the rain. Check the stitching and strap fixings.' },
+          { name: 'Belt', essential: true, desc: 'A plain belt in black or brown to match your shoes.', spec: 'Full-grain leather lasts longest; avoid bonded leather, which can peel at the edges. Canvas or webbing belts suit casual wear.' },
+          { name: 'Small wallet or card holder', essential: false, desc: 'Slim enough for a pocket.', spec: 'Full-grain leather lasts longest and can be resoled or repaired. Canvas or other non-leather options suit casual wear, vegan shoppers or a lower budget.' }
         ]
       }
     ]
   },
 
   spring: {
-    intro: 'Spring layers over your foundation. Lighter weights, the first colour, transitional outerwear.',
+    intro: 'Lighter layers over your foundation pieces, and a jacket for changeable weather.',
     categories: [
       {
-        name: 'Tops & Knits',
+        name: 'Tops & knits',
         items: [
-          { name: 'Lightweight cotton or linen shirt', essential: true, desc: 'In white, blue stripe, or a soft colour. Worn open or buttoned.', spec: '100% cotton, or cotton + linen blend.' },
-          { name: 'Fine merino crew jumper', essential: true, desc: 'For cool mornings. Beige, navy, or cream.', spec: '100% merino wool, fine gauge.' },
-          { name: 'Lightweight cardigan', essential: false, desc: 'Cropped or longline. The "throw-over."', spec: '100% cotton, merino, or cashmere blend (no acrylic).' }
+          { name: 'Light cotton or linen shirt', essential: true, desc: 'White, blue or a soft stripe. Open or buttoned.', spec: '100% cotton, or a cotton–linen blend.' },
+          { name: 'Fine merino crew jumper', essential: true, desc: 'For cool mornings. Navy, grey or cream.', spec: '100% merino wool, fine knit.' },
+          { name: 'Light cardigan or knitted polo', essential: false, desc: 'An easy layer to throw on.', spec: 'Cotton, merino or a wool-rich blend.' }
         ]
       },
       {
         name: 'Bottoms',
         items: [
-          { name: 'Cropped or ankle-length jeans', essential: false, desc: 'A lighter wash for spring.', spec: 'As foundation jeans, lighter colour.' },
-          { name: 'A-line midi skirt', essential: false, desc: 'Worn with knits and trainers, or shirt and flats.', spec: 'Cotton, linen, or wool-blend.' }
+          { name: 'Lighter-wash jeans or chinos', essential: false, desc: 'A lighter colour for spring.', spec: 'As your foundation jeans or chinos.' },
+          { name: 'Midi skirt', essential: false, for: 'women', desc: 'With knits, or with a shirt.', spec: 'Cotton, linen or a wool blend.' }
         ]
       },
       {
         name: 'Outerwear',
         items: [
-          { name: 'Trench coat', essential: true, desc: 'The non-negotiable spring piece. Knee-length, belted, classic beige or stone.', spec: 'Cotton gabardine, or cotton + polyester blend (for water resistance). 50%+ cotton minimum.' },
-          { name: 'Light wool blazer or cropped jacket', essential: false, desc: 'For days when the trench is too much.', spec: 'Tropical wool or cotton-blend.' }
-        ]
-      },
-      {
-        name: 'Footwear',
-        items: [
-          { name: 'Loafers or moccasins', essential: true, desc: 'For when boots are too much, trainers too little.', spec: 'Full-grain leather.' },
-          { name: 'Low-block-heel sandals', essential: false, desc: 'For warmer spring days.', spec: 'Leather upper.' }
+          { name: 'Trench coat or mac', essential: true, desc: 'Knee or mid-thigh length, in stone, beige or navy.', spec: 'Cotton gabardine, or cotton–polyester for water resistance and fewer creases.' },
+          { name: 'Light jacket', essential: false, desc: 'Overshirt, chore jacket or light blazer for days a coat is too much.', spec: 'Cotton twill or canvas, light wool, or a cotton blend.' }
         ]
       }
     ]
   },
 
   summer: {
-    intro: 'Summer in linen and cotton. Less synthetic, more breath. Lighter colours, simpler shapes.',
+    intro: 'Breathable fibres such as linen and cotton, lighter colours and simple shapes.',
     categories: [
       {
         name: 'Tops',
         items: [
-          { name: 'Linen or cotton shirt (short or long sleeve)', essential: true, desc: 'White, blue, or pinstripe. Loose enough to be elegant in heat.', spec: '100% linen, or linen + cotton blend.' },
-          { name: 'Fitted cotton tee or vest', essential: true, desc: 'For under linen pieces and alone.', spec: '100% cotton, or cotton + small elastane.' },
-          { name: 'Silk or lyocell camisole', essential: false, desc: 'With trousers or under unbuttoned shirt.', spec: '100% silk or lyocell.' }
+          { name: 'Linen or cotton shirt', essential: true, desc: 'Short or long sleeve. Loose enough to stay cool.', spec: '100% linen, or a linen–cotton blend.' },
+          { name: 'Light cotton t-shirt or vest', essential: true, desc: 'On its own or under linen.', spec: '100% cotton, or cotton with a little elastane.' },
+          { name: 'Silk or lyocell top', essential: false, for: 'women', desc: 'With trousers or under an open shirt.', spec: '100% silk or lyocell.' }
         ]
       },
       {
         name: 'Bottoms',
         items: [
-          { name: 'Linen wide-leg trousers', essential: true, desc: 'The summer trouser. Cream, beige, or navy.', spec: '100% linen, or linen + cotton blend.' },
-          { name: 'White or cream denim', essential: false, desc: 'For when a polished casual look is needed.', spec: '98% cotton + 2% elastane.' },
-          { name: 'Cotton or linen midi skirt', essential: false, desc: 'A-line or bias cut.', spec: '100% cotton, linen, or linen blend.' }
+          { name: 'Linen trousers', essential: true, desc: 'The summer trouser. Cream, beige or navy.', spec: '100% linen, or a linen–cotton blend.' },
+          { name: 'Shorts', essential: true, desc: 'Tailored or chino style, mid-thigh to knee length.', spec: 'Cotton twill, linen, or a cotton–linen blend.' }
         ]
       },
       {
         name: 'Dresses',
         items: [
-          { name: 'Linen midi or maxi dress', essential: true, desc: 'Shirt-dress, bias-cut slip, or A-line. The summer hero.', spec: '100% linen or linen + viscose blend.' },
-          { name: 'Cotton sundress', essential: false, desc: 'For lighter days. Strappy or with sleeves.', spec: '100% cotton or cotton-linen.' }
+          { name: 'Linen or cotton dress', essential: false, for: 'women', desc: 'Shirt dress, slip or A-line.', spec: '100% linen, cotton, or a linen–viscose blend.' }
         ]
       },
       {
-        name: 'Footwear',
+        name: 'Swimwear',
         items: [
-          { name: 'Leather sandals (flat or low heel)', essential: true, desc: 'Elegant and simple.', spec: 'Full-grain leather.' },
-          { name: 'Espadrilles', essential: false, desc: 'For relaxed summer days.', spec: 'Canvas or linen upper, jute sole.' }
+          { name: 'Swimwear', essential: false, desc: 'Swim shorts, a swimsuit or bikini.', spec: 'Polyamide or polyester with elastane. Polyester holds up better to chlorine; swim shorts are often 100% polyester.' }
         ]
       },
       {
-        name: 'Accessories',
+        name: 'Shoes & bags',
         items: [
-          { name: 'Straw or raffia bag', essential: false, desc: 'A summer alternative to leather.', spec: 'Real raffia / straw / woven natural fibres.' },
-          { name: 'Sunglasses (classic shape)', essential: true, desc: 'Tortoiseshell or black; round, oval, or aviator.', spec: 'Quality acetate frame; UV400 lenses.' }
+          { name: 'Sandals', essential: false, desc: 'Leather sandals, slides or sports sandals.', spec: 'Leather straps soften and mould with wear; rubber or synthetic straps suit water and the beach.' },
+          { name: 'Canvas shoes or espadrilles', essential: false, desc: 'Light and breathable for hot days.', spec: 'Cotton canvas or linen uppers. Jute soles wear quickly and dislike getting wet.' },
+          { name: 'Tote or beach bag', essential: false, desc: 'For shopping, the beach and travel.', spec: 'Heavy cotton canvas, straw or raffia. Leather is not needed here.' }
         ]
       }
     ]
   },
 
   autumn: {
-    intro: 'Layering season — the most stylish months. Warmer fibres added back over the foundation.',
+    intro: 'Layering season. Warmer fibres come back over your foundation pieces.',
     categories: [
       {
         name: 'Knitwear',
         items: [
-          { name: 'Cashmere or merino crewneck jumper', essential: true, desc: 'In camel, cream, navy, or grey.', spec: '100% cashmere (2-ply), 100% merino, or merino + cashmere blend. NO acrylic.' },
-          { name: 'Cable knit or chunky jumper', essential: true, desc: 'For weekends and walks. Oversized fit looks best.', spec: '100% wool, lambswool, or merino + cashmere blend.' },
-          { name: 'Roll-neck / turtleneck (fine)', essential: false, desc: 'Layered under blazers and over shirts.', spec: '100% merino wool, fine gauge.' },
-          { name: 'Long cardigan', essential: false, desc: 'Worn instead of a jacket on milder days.', spec: 'Wool, cotton, or wool-blend (no acrylic).' }
-        ]
-      },
-      {
-        name: 'Tops',
-        items: [
-          { name: 'Long-sleeve cotton or silk top', essential: false, desc: 'For under jumpers and alone with trousers.', spec: '100% cotton or silk.' }
+          { name: 'Merino or cashmere crew jumper', essential: true, desc: 'Camel, navy, grey or cream.', spec: '100% merino, cashmere, or a wool–cashmere blend.' },
+          { name: 'Chunky or cable-knit jumper', essential: true, desc: 'For weekends and walks.', spec: 'Wool or lambswool. A little polyamide adds strength.' },
+          { name: 'Fine roll-neck', essential: false, desc: 'Under a blazer or coat.', spec: '100% merino wool, fine knit.' },
+          { name: 'Cardigan', essential: false, desc: 'Instead of a jacket on milder days.', spec: 'Wool, cotton or a wool-rich blend.' }
         ]
       },
       {
         name: 'Bottoms',
         items: [
-          { name: 'Wool tailored trousers', essential: true, desc: 'Heavier weight than summer. Charcoal, brown, or burgundy in addition to black.', spec: 'Wool 70%+ with elastane, or pure wool flannel.' },
-          { name: 'Corduroy trousers', essential: false, desc: 'Autumnal alternative. Wide-leg works best.', spec: 'Cotton corduroy + small elastane.' }
+          { name: 'Wool or flannel trousers', essential: true, desc: 'Warmer than summer tailoring. Charcoal, brown or navy.', spec: 'Wool flannel, or a wool-rich blend.' },
+          { name: 'Corduroy trousers', essential: false, desc: 'A softer, warmer alternative to chinos.', spec: 'Cotton corduroy, possibly with a little elastane.' }
         ]
       },
       {
         name: 'Outerwear',
         items: [
-          { name: 'Trench (worn again)', essential: false, desc: 'Layered over knits.', spec: 'See spring spec.' },
-          { name: 'Wool overcoat or short wool jacket', essential: true, desc: 'Bridge between trench and winter coat. Camel, brown, or grey.', spec: 'Wool 70%+, ideally 100% wool or wool + cashmere blend.' },
-          { name: 'Leather jacket (biker or blouson)', essential: false, desc: 'For the everyday-cool element.', spec: 'Full-grain leather. NOT PU/faux leather.' }
-        ]
-      },
-      {
-        name: 'Footwear',
-        items: [
-          { name: 'Knee-high or mid-calf leather boots', essential: true, desc: 'Block heel or flat. Riding-boot or sleek shaft.', spec: 'Full-grain leather upper, leather sole or proper rubber.' },
-          { name: 'Suede ankle boots', essential: false, desc: 'A warmer texture for autumn.', spec: 'Real suede, not "suedette."' }
+          { name: 'Wool jacket or short coat', essential: true, desc: 'Between a trench and a winter coat. Camel, brown or grey.', spec: 'Wool-rich (around 70%+), ideally with polyamide or cashmere.' },
+          { name: 'Leather or suede jacket', essential: false, desc: 'Biker, bomber or overshirt style.', spec: 'Full-grain leather generally lasts longest. Faux leather is cheaper but its coating can crack with wear.' },
+          { name: 'Trench or mac (again)', essential: false, desc: 'Layered over knits.', spec: 'See spring.' }
         ]
       }
     ]
   },
 
   winter: {
-    intro: 'Winter is when material quality shows most. The wrong coat is misery; the right one lasts a decade.',
+    intro: 'Material quality shows most in winter. A good coat can last many years.',
     categories: [
       {
-        name: 'Heavy Knitwear',
+        name: 'Knitwear & layers',
         items: [
-          { name: 'Chunky polo-neck or roll-neck jumper', essential: true, desc: 'Cream or black is most useful. Worn with everything.', spec: '100% wool, lambswool, or wool + cashmere. Min 2-ply.' },
-          { name: 'Heavy cardigan or knit blazer', essential: false, desc: 'For warmth at home or layering out.', spec: 'Wool or wool + cashmere; no acrylic.' }
+          { name: 'Heavy roll-neck or crew jumper', essential: true, desc: 'Cream, navy, grey or black.', spec: 'Wool, lambswool or wool–cashmere. Denser, 2-ply knits wear better.' },
+          { name: 'Thermal base layer', essential: true, desc: 'Worn under shirts and knits for warmth without bulk.', spec: '100% merino wool, or a synthetic thermal fabric.' },
+          { name: 'Wool tights or leggings', essential: false, for: 'women', desc: 'Under skirts, dresses or trousers in deep cold.', spec: 'Merino or a wool blend with some polyamide and elastane.' }
         ]
       },
       {
-        name: 'Layers',
+        name: 'Outerwear',
         items: [
-          { name: 'Thermal long-sleeve base layer', essential: true, desc: 'Worn invisibly under shirts and knits. Game-changing for warmth without bulk.', spec: '100% merino wool, or a synthetic thermal fabric, which is also effective.' },
-          { name: 'Silk or merino tights/leggings', essential: false, desc: 'Under trousers in deep cold.', spec: 'Merino wool, or wool blend.' }
-        ]
-      },
-      {
-        name: 'Outerwear (the investments)',
-        items: [
-          { name: 'Long wool overcoat', essential: true, desc: 'Mid-thigh to mid-calf length. Camel, black, navy, or grey. The single most-worn winter item.', spec: 'Minimum 70% wool — ideally 100% wool or wool + cashmere. 500gsm+ fabric weight. Inner lining cupro or viscose (NOT polyester).' },
-          { name: 'Quilted or down puffer (optional)', essential: false, desc: 'For extreme cold or sportier days.', spec: 'Real goose down (600+ fill power) or properly insulated. Outer can be nylon/poly (here it\'s functional).' }
+          { name: 'Wool overcoat', essential: true, desc: 'Mid-thigh to knee length or longer. Navy, charcoal, camel or black.', spec: 'Around 70% wool or more; 100% wool or wool–cashmere is warmest. A heavy, dense cloth is a good sign. A cupro or viscose lining breathes better than polyester.' },
+          { name: 'Puffer or padded jacket', essential: false, desc: 'For very cold or wet days and weekends.', spec: 'Down for warmth for its weight, or synthetic filling for damp weather and easy washing. Check the filling, fill power and fill weight.' },
+          { name: 'Gilet', essential: false, desc: 'Extra warmth under a coat or over a knit.', spec: 'Down or synthetic filling in a polyamide or polyester shell.' }
         ]
       },
       {
         name: 'Bottoms',
         items: [
-          { name: 'Heavier wool or flannel trousers', essential: true, desc: 'A winter version of your tailored trousers.', spec: 'Wool flannel, or wool 70%+ blend.' },
-          { name: 'Dark winter jeans', essential: true, desc: 'Heavier weight denim than summer.', spec: '98% cotton + 2% elastane; 12oz+ weight if available.' }
+          { name: 'Heavier wool trousers', essential: true, desc: 'A winter version of your tailored trousers.', spec: 'Wool flannel, or a wool-rich blend.' },
+          { name: 'Heavier jeans', essential: false, desc: 'Heavier denim than summer.', spec: 'Mostly cotton; 12oz or more if the weight is given.' }
         ]
       },
       {
-        name: 'Footwear',
+        name: 'Hats, scarves & gloves',
         items: [
-          { name: 'Leather knee boots (winter weight)', essential: true, desc: 'Lined, weather-resistant.', spec: 'Full-grain leather, rubber sole for grip.' },
-          { name: 'Chelsea or Chunky-sole boots', essential: false, desc: 'For weekends and pavement weather.', spec: 'Full-grain leather, lugged rubber sole.' }
+          { name: 'Wool or cashmere scarf', essential: true, desc: 'Does a lot of the work in keeping you warm.', spec: '100% wool or cashmere. Acrylic blends are cheaper but more likely to pill.' },
+          { name: 'Gloves', essential: true, desc: 'Lined for warmth.', spec: 'Wool or leather, with a wool or cashmere lining.' },
+          { name: 'Beanie or hat', essential: false, desc: 'Plain and warm.', spec: 'Wool, or wool with a little cashmere or polyamide.' }
         ]
       },
       {
-        name: 'Accessories',
+        name: 'Shoes & bags',
         items: [
-          { name: 'Cashmere or wool scarf (oversized)', essential: true, desc: 'The single accessory that does most of the work.', spec: '100% cashmere or 100% wool. Avoid acrylic blends.' },
-          { name: 'Leather gloves (lined)', essential: true, desc: 'Cashmere or wool lined.', spec: 'Full-grain leather upper, cashmere or wool lining.' },
-          { name: 'Wool beret or beanie', essential: false, desc: 'Beret for elegance, beanie for the weekend.', spec: '100% wool or wool + cashmere.' }
+          { name: 'Weatherproof boots', essential: true, desc: 'For rain, slush and cold pavements.', spec: 'Waterproof leather or a technical waterproof upper, with a grippy rubber sole. Look for sealed seams or a waterproof lining.' },
+          { name: 'Gym or sports bag', essential: false, desc: 'For the gym, swimming and travel.', spec: 'Polyester or nylon: light, easy to wipe and quick to dry. Leather is not a good choice for damp kit.' }
         ]
       }
     ]
@@ -481,7 +531,7 @@ const CARE_GUIDE = [
     ],
     store: [
       'Fold, never hang. Hangers create permanent shoulder dimples.',
-      'Store with cedar blocks or lavender to deter moths (NOT mothballs — they reek).',
+      'Store with cedar blocks or lavender to deter moths (mothballs work but leave a strong smell).',
       'In summer, store in breathable cotton bags, not plastic.'
     ],
     revive: 'Pilling? Use a fabric comb or proper de-bobbler — it works well. Smell? Hang in a steamy bathroom overnight; steam and fresh air help release odours.'

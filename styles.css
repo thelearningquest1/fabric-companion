@@ -262,7 +262,7 @@ textarea.text-input { resize: vertical; line-height: 1.4; }
 .step-n { font-size: 1.3rem; font-weight: 600; line-height: 1.2; color: var(--taupe); }
 .step-title { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
 .rule { padding: 1rem 0; border-top: 1px solid var(--rule); }
-.rule-n { font-family: var(--serif); font-size: 1.2rem; color: var(--taupe); margin: 0; }
+.rule-n { font-family: var(--serif); font-size: 1.2rem; color: var(--ink-faint); margin: 0; }
 .rule-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.15; margin-bottom: 0.4rem; }
 
 .symbols { list-style: none; padding: 0; margin: 0; }
@@ -293,3 +293,33 @@ textarea.text-input { resize: vertical; line-height: 1.4; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* Wardrobe: "Show pieces for" switch */
+.for-chips { align-items: center; margin-bottom: 0.6rem; }
+.chips-label { font-size: 0.78rem; color: var(--ink-faint); margin-right: 0.2rem; }
+.for-tag { font-size: 0.7rem; font-weight: 500; color: var(--ink-faint); border: 1px solid var(--beige); padding: 0.02rem 0.4rem; border-radius: 4px; margin-left: 0.3rem; vertical-align: 2px; }
+.for-chips .chip { padding: 0.25rem 0.75rem; font-size: 0.82rem; min-height: 0; }
+.for-chips { gap: 0.3rem; }
+
+
+/* Result: three-step scale (Think twice / Worth considering / Strong match) */
+.scale { margin: 0.2rem 0 0.5rem; }
+.scale-bars { display: flex; gap: 5px; }
+.scale-bars span { flex: 1; height: 12px; border-radius: 6px; background: var(--beige); }
+.v-well .scale-bars .on { background: var(--well); }
+.v-tradeoffs .scale-bars .on { background: var(--trade); }
+.v-poor .scale-bars .on { background: var(--poor); }
+.scale-words { display: flex; margin-top: 0.35rem; font-size: 0.72rem; color: var(--ink-faint); }
+.scale-words span { flex: 1; }
+.scale-words span:nth-child(2) { text-align: center; }
+.scale-words span:nth-child(3) { text-align: right; }
+.scale-words .here { font-weight: 700; font-size: 0.95rem; line-height: 1.1; }
+.v-well .scale-words .here { color: var(--well); }
+.v-tradeoffs .scale-words .here { color: var(--trade); }
+.v-poor .scale-words .here { color: var(--poor); }
+.v-nudge { font-size: 0.95rem; font-weight: 500; margin: 0 0 0.6rem; }
+.v-nudge .v-for { font-weight: 400; color: var(--ink-faint); font-size: 0.82rem; }
+
+/* Keep the five nav labels from colliding when text is enlarged */
+.nav-item { min-width: 0; overflow: hidden; }
+.nav-item span { font-size: min(0.72rem, 3.2vw); white-space: nowrap; }

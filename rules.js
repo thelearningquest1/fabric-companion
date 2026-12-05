@@ -12,9 +12,9 @@
 // They are NOT quality scores: fibre content alone can't show how well a
 // garment is made, how safe its chemicals are or how ethically it was made.
 //
-//   verdict: 'well'      -> "Well suited"
-//            'tradeoffs' -> "Suited, with trade-offs"
-//            'poor'      -> "Not well suited"
+//   verdict: 'well'      -> "Strong match"
+//            'tradeoffs' -> "Worth considering"
+//            'poor'      -> "Think twice"
 //   title:   the short answer shown first (keep it under ~8 words)
 //   plus:    the main strength, one short line
 //   watch:   the main thing to watch for, one short line
@@ -39,11 +39,13 @@
 // are replaced with the garment's percentages.
 // ============================================
 
+// The answer is shown on a three-step scale. "step" is how many of the
+// three bars fill; the nudge is one plain line under the scale.
 const VERDICTS = {
-  well:      { label: 'Well suited' },
-  tradeoffs: { label: 'Suited, with trade-offs' },
-  poor:      { label: 'Not well suited' },
-  unclear:   { label: 'Check the label' }
+  well:      { label: 'Strong match', step: 3, nudge: 'A good fabric choice for this garment.' },
+  tradeoffs: { label: 'Worth considering', step: 2, nudge: 'Fine, with trade-offs. Read them before you buy.' },
+  poor:      { label: 'Think twice', step: 1, nudge: 'Not ideal for this garment. Is it worth the price?' },
+  unclear:   { label: 'Check the label', step: 0, nudge: '' }
 };
 
 const GARMENTS = [
@@ -52,11 +54,14 @@ const GARMENTS = [
     { value: 'longsleeve', label: 'Long-sleeve top', analysis: 'tshirt' },
     { value: 'shirt', label: 'Shirt / blouse', analysis: 'shirt' },
     { value: 'camisole', label: 'Camisole / vest top', analysis: 'shirt' },
+    { value: 'polo', label: 'Polo shirt', analysis: 'tshirt', checks: 'polo' },
     { value: 'sweatshirt', label: 'Sweatshirt / hoodie', analysis: 'tshirt' }
   ]},
   { group: 'Knitwear', items: [
     { value: 'jumper', label: 'Jumper', analysis: 'jumper' },
-    { value: 'cardigan', label: 'Cardigan', analysis: 'jumper' }
+    { value: 'cardigan', label: 'Cardigan', analysis: 'jumper' },
+    { value: 'knittop', label: 'Knitted top / knitted vest / knitted polo', analysis: 'jumper', checks: 'knittop' },
+    { value: 'knitdress', label: 'Knitted dress', analysis: 'jumper', checks: 'knitdress' }
   ]},
   { group: 'Bottoms', items: [
     { value: 'jeans', label: 'Jeans', analysis: 'jeans' },
@@ -73,19 +78,40 @@ const GARMENTS = [
   { group: 'Tailoring & outerwear', items: [
     { value: 'blazer', label: 'Blazer / suit jacket', analysis: 'blazer' },
     { value: 'coat', label: 'Coat / overcoat', analysis: 'coat' },
-    { value: 'jacket', label: 'Casual or rain jacket', analysis: 'coat' }
+    { value: 'jacket', label: 'Casual or rain jacket', analysis: 'coat' },
+    { value: 'puffer', label: 'Puffer / down jacket', analysis: 'puffer' },
+    { value: 'gilet', label: 'Gilet / padded vest', analysis: 'puffer' },
+    { value: 'waistcoat', label: 'Waistcoat (tailored)', analysis: 'blazer', checks: 'waistcoat' }
   ]},
   { group: 'Everyday & accessories', items: [
     { value: 'activewear', label: 'Activewear / sportswear', analysis: 'activewear' },
     { value: 'loungewear', label: 'Loungewear / pyjamas', analysis: 'tshirt' },
     { value: 'socks', label: 'Socks', analysis: 'hosiery' },
     { value: 'underwear', label: 'Underwear', analysis: 'hosiery' },
+    { value: 'bra', label: 'Bra', analysis: 'bra' },
+    { value: 'swimwear', label: 'Swimwear', analysis: 'swim' },
     { value: 'tights', label: 'Tights', analysis: 'tights' },
     { value: 'scarf', label: 'Scarf', analysis: 'jumper' },
     { value: 'hat', label: 'Hat / beanie', analysis: 'jumper' },
     { value: 'gloves', label: 'Gloves', analysis: 'jumper' },
     { value: 'tie', label: 'Tie', analysis: 'tie' }
   ]}
+];
+
+// Checked before the garment's own rules, whatever the garment is.
+const GLOBAL_RULES = [
+  { when: ['leather >= 50'],
+    verdict: 'tradeoffs', title: 'Leather: check the type',
+    plus: 'Can last many years with care',
+    watch: 'Quality varies widely between leathers',
+    reasons: ['Leather is not a textile fibre, so the fabric ratings below do not apply.',
+      'Full-grain leather is generally the most durable. "Bonded leather" is made from leather scraps and binders and is far less durable.'] },
+  { when: ['polyurethane >= 50'],
+    verdict: 'tradeoffs', title: 'Faux leather: check the surface',
+    plus: 'Leather look at a lower price; no animal hide',
+    watch: 'Coatings can crack or peel with wear',
+    reasons: ['Most faux or "vegan" leather is a plastic coating, usually polyurethane, on a fabric backing. It is easy to wipe clean but does not breathe.',
+      'Thicker coatings on a sturdy backing generally last longer; check fold lines and edges for cracking.'] }
 ];
 
 const SUITABILITY_RULES = {
@@ -96,7 +122,7 @@ const SUITABILITY_RULES = {
       watch: 'Thin cotton loses shape sooner',
       reasons: ['Cotton breathes, absorbs moisture and softens with washing, which suits a garment worn next to the skin.',
         { when: ['stretch > 0'], text: 'The {stretch}% elastane adds give for a closer fit.' }] },
-    { when: ['natural|regen >= 85'],
+    { when: ['natural|regen >= 85', 'regen >= 10'],
       verdict: 'well', title: 'Soft and breathable',
       plus: 'Comfortable next to the skin',
       watch: 'Regenerated fibres need gentler washing',
@@ -179,6 +205,16 @@ const SUITABILITY_RULES = {
       plus: 'Cool, washable and rarely itchy',
       watch: 'Less warm; heavy knits can stretch',
       reasons: ['Cotton knits suit spring and autumn. They are less warm than wool and can stretch if hung wet.'] },
+    { when: ['silk >= 70'],
+      verdict: 'well', title: 'Smooth, light and luxurious',
+      plus: 'Soft, light and gently warm',
+      watch: 'Delicate; snags and needs gentle care',
+      reasons: ['Silk is smooth and light with a natural sheen. It is gentle on skin and good for scarves and fine knits, but snags easily and is weaker when wet.'] },
+    { when: ['natural >= 70'],
+      verdict: 'well', title: 'A soft, mostly natural knit',
+      plus: 'Breathable and comfortable',
+      watch: 'Check the care label',
+      reasons: ['Mostly plant or animal fibres, so it should feel breathable. How dense the knit is matters as much as the fibres.'] },
     { when: ['synthetic >= 50'],
       verdict: 'tradeoffs', title: 'Light and easy-care, less warm',
       plus: 'Easy to wash and quick to dry',
@@ -215,7 +251,7 @@ const SUITABILITY_RULES = {
     { verdict: 'tradeoffs', title: 'A mixed denim blend',
       plus: 'Often softer and lighter',
       watch: 'Less like classic cotton denim',
-      reasons: ['Blending in polyester, viscose or lyocell changes how denim feels, fades and ages. Check the weight and stretch-and-release in the shop.'] }
+      reasons: ['Blending in polyester, viscose or lyocell changes how denim feels, fades and ages. Check the weight, and whether it springs back after stretching.'] }
   ],
 
   trousers: [
@@ -388,12 +424,12 @@ const SUITABILITY_RULES = {
   ],
 
   hosiery: [
-    { when: ['cotton|wool|smooth_regen >= 55'], any: [['stretch > 0'], ['has nylon']],
+    { when: ['natural|regen >= 55'], any: [['stretch > 0'], ['has nylon']],
       verdict: 'well', title: 'The right kind of blend',
       plus: 'Breathable, with stretch and strength',
       watch: 'Wash cool to keep the stretch',
       reasons: ['A natural or regenerated base for comfort, with elastane or polyamide so it keeps its shape and lasts.'] },
-    { when: ['cotton|wool|smooth_regen >= 55'],
+    { when: ['natural|regen >= 55'],
       verdict: 'well', title: 'Breathable and comfortable',
       plus: 'Kind to skin',
       watch: 'May lose shape without stretch',
@@ -439,6 +475,79 @@ const SUITABILITY_RULES = {
     { verdict: 'tradeoffs', title: 'A mixed blend', plus: 'Combines properties of each fibre', watch: 'Check the lining and shape', reasons: [] }
   ],
 
+  // Puffers and gilets: the shell is the main fabric; the filling decides warmth.
+  // 'fill:...' conditions read the "Filling:" part of the label.
+  puffer: [
+    { when: ['fill:down >= 70'],
+      verdict: 'well', title: 'Warm, light down filling',
+      plus: 'Very warm for its weight; packs small',
+      watch: 'Loses warmth when soaked through',
+      reasons: ['Down traps a lot of warm air for its weight. Warmth depends on how much there is and its fill power (higher means loftier, warmer down), which good listings state.',
+        'Down clumps when wet, so it suits cold, dry days best unless the shell is water-resistant.',
+        'For animal welfare, look for the Responsible Down Standard (RDS) or similar certification.'] },
+    { when: ['fill:down|feather >= 50'],
+      verdict: 'tradeoffs', title: 'Feather-heavy filling',
+      plus: 'Natural filling at a lower price',
+      watch: 'Heavier and less warm than down',
+      reasons: ['Feathers are heavier and insulate less than down clusters, so a filling with lots of feather is bulkier for the same warmth.'] },
+    { when: ['fill:synthetic >= 50'],
+      verdict: 'well', title: 'Synthetic insulation',
+      plus: 'Stays warm when damp; easy to wash',
+      watch: 'Bulkier than down for the same warmth',
+      reasons: ['Synthetic fillings keep much of their warmth when damp and are usually machine-washable. They are typically heavier and less compressible than good down.'] },
+    { when: ['fill:any = 0', 'synthetic >= 50'],
+      verdict: 'tradeoffs', title: 'Check what the filling is',
+      plus: 'A typical tough, light shell',
+      watch: 'Warmth depends on the filling',
+      reasons: ['The shell fabric looks typical for a padded jacket, but the filling decides how warm it is. Add the filling to the label you enter, e.g. "Filling: 90% down, 10% feather".'] },
+    { verdict: 'tradeoffs', title: 'Check the filling and shell',
+      plus: 'Combines properties of each fibre',
+      watch: 'Warmth depends on the filling',
+      reasons: ['Most padded jackets have a synthetic shell (polyamide or polyester) because it is light, strong and sheds rain. Add the filling to the label for a fuller answer.'] }
+  ],
+
+  swim: [
+    { when: ['cotton|linen_hemp >= 50'],
+      verdict: 'poor', title: 'Not made for swimming',
+      plus: 'Fine for lounging on the beach',
+      watch: 'Absorbs water, gets heavy and sags',
+      reasons: ['Cotton soaks up water and dries slowly, so it sags and stays heavy when wet.'] },
+    { when: ['synthetic >= 60', 'stretch >= 10'],
+      verdict: 'well', title: 'A standard swim fabric',
+      plus: 'Stretchy, quick-drying and supportive',
+      watch: 'Chlorine, sun cream and heat wear out elastane',
+      reasons: ['Polyamide or polyester with 10–25% elastane is the usual swimwear mix.',
+        'Rinsing in cool fresh water after swimming and drying out of direct sun helps the stretch last longer.'] },
+    { when: ['any_polyester >= 50', 'stretch < 10'],
+      verdict: 'well', title: 'Built for regular pool use',
+      plus: 'Polyester-rich fabrics resist chlorine better',
+      watch: 'Less stretchy; check the fit',
+      reasons: ['Swimwear with more polyester and less elastane is often sold as "chlorine-resistant" and tends to last longer in pools. It feels firmer and stretches less.'] },
+    { verdict: 'tradeoffs', title: 'A mixed swim fabric',
+      plus: 'Combines properties of each fibre',
+      watch: 'Check opacity and stretch',
+      reasons: ['Check the stretch and recovery, and whether it is lined.'] }
+  ],
+
+  bra: [
+    { when: ['synthetic >= 50', 'stretch > 0'],
+      verdict: 'well', title: 'Typical supportive bra fabric',
+      plus: 'Stretch and recovery for support',
+      watch: 'Heat and wear slowly weaken the elastic',
+      reasons: ['Polyamide or polyester with elastane is the usual mix for bras: smooth, supportive and quick-drying.',
+        'Hand-washing, or a wash bag on a cool cycle, and air-drying help the elastic last.'] },
+    { when: ['cotton|smooth_regen|viscose >= 50'],
+      verdict: 'well', title: 'Soft and breathable',
+      plus: 'Comfortable next to the skin',
+      watch: 'Gives less support than firmer fabrics',
+      reasons: ['Cotton, modal and similar fibres are soft and breathable, which suits soft-cup and everyday bras.',
+        { when: ['stretch = 0'], text: 'Without elastane it will have little stretch or recovery.' }] },
+    { verdict: 'tradeoffs', title: 'A mixed blend',
+      plus: 'Combines properties of each fibre',
+      watch: 'Fit matters more than fibre',
+      reasons: ['For bras, fit and construction (band, straps, cups) matter far more than the fibre mix.'] }
+  ],
+
   default: [
     { when: ['natural|regen >= 80'], verdict: 'well', title: 'Mostly natural or plant-based', plus: 'Generally breathable', watch: 'Check the care label', reasons: [] },
     { when: ['synthetic >= 50'], verdict: 'tradeoffs', title: 'Mostly synthetic', plus: 'Usually strong and easy-care', watch: 'Absorbs little moisture', reasons: [] },
@@ -456,6 +565,41 @@ const GARMENT_CHECKS = {
     shop: ['Hold it up to the light: if you can see your hand clearly, it is thin', 'Stretch the neckline gently: it should spring back', 'Check side seams run straight, not twisting round'],
     online: ['Look for a fabric weight (gsm) or the word "heavyweight"', 'Search reviews for "see-through", "shrank" and "neck stretched"', 'Zoom in on the neckline and hem stitching'],
     cant: ['Fabric weight and thickness', 'Yarn quality (e.g. combed cotton)', 'Whether it will twist after washing']
+  },
+  polo: {
+    shop: ['Check the collar lies flat and feels firm, not floppy', 'Look at the button placket: neat stitching, buttons sewn on securely', 'Hold it to the light: a firm piqué knit is denser'],
+    online: ['Search reviews for "collar curls", "shrank" and "faded"', 'Zoom in on the collar and placket', 'Look for the knit name, such as piqué'],
+    cant: ['Knit density and weight', 'Whether the collar will curl', 'Dye quality']
+  },
+  knittop: {
+    shop: ['Hold it to the light: fine knits can be sheer', 'Stretch the hem and armholes gently: they should spring back', 'Scrape the surface with a fingernail: loose fluff warns of pilling'],
+    online: ['Search reviews for "see-through", "pilling" and "stretched"', 'Zoom in on the knit, neckline and edges', 'Check whether it is described as fine-gauge or lined'],
+    cant: ['How fine and tight the knit is', 'Whether it will stretch with wear', 'Yarn quality']
+  },
+  knitdress: {
+    shop: ['Hold it to the light, stretched slightly: knit dresses can turn sheer', 'Let it hang: heavy knits can drop longer over time', 'Check seams at the hips and seat for gaps when stretched'],
+    online: ['Search reviews for "see-through", "clingy", "bagged" and "pilling"', 'Look at photos from the side and back', 'Check whether it is lined'],
+    cant: ['Knit density and weight', 'Whether it will drop or bag with wear', 'Lining (unless listed)']
+  },
+  waistcoat: {
+    shop: ['Check the back panel fibre on the inside label (often a lining fabric)', 'Look at the buttonholes and the points at the front hem', 'Check it lies flat without pulling at the buttons'],
+    online: ['Check the back and lining fibres are listed', 'Zoom in on buttons and front edges', 'Check the size guide (chest measurement)'],
+    cant: ['Interfacing and construction', 'How well it is sewn', 'Lining quality (unless listed)']
+  },
+  puffer: {
+    shop: ['Check the inside label for the filling (and fill power if given)', 'Squeeze it and let go: good filling springs back fast', 'Check for even baffles and no feathers poking through the seams'],
+    online: ['Look for the filling, fill power and fill weight in the description', 'Look for "water-resistant" or "DWR" if you need rain protection', 'Search reviews for "warm", "feathers coming out" and "cold spots"'],
+    cant: ['How much filling there is (unless fill weight is given)', 'Fill power (unless given)', 'How well the seams stop leaks']
+  },
+  swim: {
+    shop: ['Stretch the fabric over your hand: thin swim fabric can turn see-through', 'Check the front is lined', 'Stretch and release: it should snap back'],
+    online: ['Search reviews for "see-through when wet" and "lost shape"', 'Look for "chlorine-resistant" if you swim in pools, and "lined"', 'Check the returns policy, as some retailers limit swimwear returns'],
+    cant: ['How it behaves when wet', 'Chlorine resistance (unless stated)', 'Sun protection rating (unless a UPF is given)']
+  },
+  bra: {
+    shop: ['Stretch the band and let go: it should spring back firmly', 'Check hooks, straps and wire channels are neatly finished', 'Feel the inside for scratchy seams or labels'],
+    online: ['Check the size guide and the returns policy (some retailers limit lingerie returns)', 'Search reviews for "runs small", "wire digging" and "lost shape"', 'Zoom in on the band, straps and lace edges'],
+    cant: ['How well it fits and supports you', 'Elastic quality', 'Wire and strap construction']
   },
   shirt: {
     shop: ['Check the buttonholes are dense and neat', 'Look for stripes or checks matching at seams', 'Hold it to the light to check opacity'],

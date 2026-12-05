@@ -8,8 +8,8 @@ A free, installable web app that helps people check a garment's fabric before bu
 
 | Section | What it does |
 |---|---|
-| **Check** | Enter a garment type and its composition (including lining). Gives a quick answer first: *Well suited*, *Suited, with trade-offs* or *Not well suited*, with one strength, one thing to watch and one thing to check. Tap **More detail** for label facts, general expectations, environmental notes and what the label can't tell you. Switch between **In a shop** and **Online** to get the right checks. |
-| **Library** | Fibres (grouped as natural plant, natural animal, regenerated, synthetic, stretch), care guides, care-label symbols, privacy. |
+| **Check** | Enter a garment type and its composition (including lining). Gives a quick answer first: a three-step scale: *Strong match*, *Worth considering* or *Think twice*, with a one-line nudge, with one strength, one thing to watch and one thing to check. Tap **More detail** for label facts, general expectations, environmental notes and what the label can't tell you. Switch between **In a shop** and **Online** to get the right checks. |
+| **Library** | Fibres (grouped as natural plant, natural animal, regenerated, synthetic, stretch), Guides (certifications, finishes and treatments, sustainability, fabric construction and quality, what a label must tell you), care guides, care-label symbols, privacy. |
 | **Wardrobe** | Capsule wardrobe by season, with a tick for pieces you already own. |
 | **Shop** | Buying guides by garment, buying online, hands-on checks (with online equivalents), principles. |
 | **Saved** | Saved finds with name, retailer, price, link, notes and the Check result. Export and import as a file. |
@@ -24,10 +24,11 @@ A free, installable web app that helps people check a garment's fabric before bu
 | `fibres.js` | Every fibre: name, family, why it's used, label spellings, ratings, Fibre Library pages |
 | `rules.js` | Garment list, Fabric Check rules, what-to-check lists (shop and online), environmental notes |
 | `guides.js` | Buying guides, capsule wardrobe, hands-on checks, buying online, care guide, principles, care symbols |
+| `library-guides.js` | Library → Guides: certifications, finishes, sustainability, construction and quality, label law. Each card separates established facts, general expectations and what a label can't tell you, with sources |
 | `app.js` | Logic only |
 | `sw.js` | Offline support |
 | `manifest.webmanifest` | Name, icon and colours for installing |
-| `tests/check-labels.js` | Checks 30 sample labels still give the expected answer |
+| `tests/check-labels.js` | Checks 57 sample labels still give the expected answer |
 
 ## Deploy on GitHub Pages
 
@@ -57,7 +58,7 @@ Users can switch analytics off in **Library → Privacy**.
 
 ## Updating the app
 
-Edit the files and re-upload. The app opens from its saved copy and fetches updates in the background, so changes appear the **next** time it's opened. If you add a brand-new file, add it to `APP_FILES` in `sw.js` and bump `VERSION` (`fabric-companion-v3` → `fabric-companion-v4`).
+Edit the files and re-upload. When online, the app loads the latest files, so changes appear as soon as GitHub Pages has published them (1–2 minutes). If you add a brand-new file, add it to `APP_FILES` in `sw.js` and bump `VERSION` (`fabric-companion-v4` → `fabric-companion-v5`).
 
 ### Editing content
 
@@ -65,6 +66,7 @@ Edit the files and re-upload. The app opens from its saved copy and fetches upda
 - **What the Check says**: `SUITABILITY_RULES` in `rules.js`. The comment at the top explains conditions such as `'wool >= 70'` and `'has acrylic'`.
 - **What to check in the shop / online**: `GARMENT_CHECKS` in `rules.js`.
 - **Guides, capsule, care**: `guides.js`.
+- **Library guides (certifications, finishes, sustainability, construction, label law)**: `library-guides.js`. The comment at the top explains the fact / expectation / can't-tell-you fields. Only add an "Established" point if you can link a source.
 
 After changing `rules.js` or `fibres.js`, run `node tests/check-labels.js` (needs Node.js) or ask an AI assistant to run it.
 

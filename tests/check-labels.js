@@ -44,7 +44,37 @@ const CASES = [
   ['blazer', 'Main fabric: 98% wool 2% elastane; Lining: 100% cupro', 'well'],
   ['activewear', '88% polyester, 12% elastane', 'well'],
   ['tights', '88% polyamide, 12% elastane', 'well'],
-  ['socks', '80% cotton, 18% polyamide, 2% elastane', 'well']
+  ['socks', '80% cotton, 18% polyamide, 2% elastane', 'well'],
+  // Garments added in v3.2
+  ['polo', '100% cotton', 'well'],
+  ['polo', '65% polyester, 35% cotton', 'tradeoffs'],
+  ['knittop', '100% merino wool', 'well'],
+  ['knittop', '50% wool, 50% acrylic', 'poor'],
+  ['knitdress', '70% viscose, 30% polyamide', 'tradeoffs'],
+  ['waistcoat', '100% wool. Lining: 100% polyester', 'well'],
+  ['puffer', 'Shell: 100% polyamide. Filling: 90% down, 10% feather. Lining: 100% polyamide', 'well'],
+  ['puffer', 'Shell: 100% polyamide. Filling: 50% down, 50% feather', 'tradeoffs'],
+  ['puffer', 'Shell: 100% polyester. Filling: 100% polyester', 'well'],
+  ['puffer', '100% polyester', 'tradeoffs'],
+  ['gilet', 'Outer 100% nylon Padding 100% recycled polyester', 'well'],
+  ['swimwear', '80% polyamide, 20% elastane', 'well'],
+  ['swimwear', '100% cotton', 'poor'],
+  ['swimwear', '100% polyester', 'well'],
+  ['bra', '85% polyamide, 15% elastane', 'well'],
+  ['bra', '95% cotton, 5% elastane', 'well'],
+  // Leather, faux leather and bare fibre names
+  ['coat', '100% leather. Lining: 100% polyester', 'tradeoffs'],
+  ['jacket', 'Main: 100% polyurethane. Backing: 100% polyester', 'tradeoffs'],
+  ['skirt', 'Coating: 100% polyurethane, Base fabric: 100% polyester', 'tradeoffs'],
+  ['skirt', 'Faux leather', 'tradeoffs'],
+  ['jumper', 'cashmere', 'well'],
+  ['tshirt', '100% cotton', 'well'],
+  // Label formats found in the consumer walkthrough
+  ['tshirt', 'CO 100%', 'well'],
+  ['tshirt', '65/35 polyester/cotton', 'tradeoffs'],
+  ['tshirt', '100% cotton / coton / algodón / Baumwolle', 'well'],
+  ['scarf', '100% silk', 'well'],
+  ['jumper', '35% wool 35% alpaca 30% polyamide', 'well']
 ];
 
 let failed = 0;

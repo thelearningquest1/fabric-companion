@@ -50,7 +50,7 @@
 
     <label for="composition-input" class="field-label">Composition</label>
     <textarea id="composition-input" class="text-input" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 75% wool, 25% polyamide"></textarea>
-    <p class="hint">Include the lining if it's listed, e.g. "Shell: 80% wool, 20% polyamide. Lining: 100% viscose".</p>
+    <p class="hint" id="label-hint">Include the lining if it's listed, e.g. "Shell: 80% wool, 20% polyamide. Lining: 100% viscose".</p>
 
     <button type="submit" id="check-btn" class="primary-btn">Check fabric</button>
     <div class="examples">
@@ -71,7 +71,7 @@
 <!-- ============ LIBRARY ============ -->
 <section class="view" id="v-library" aria-labelledby="library-title" hidden>
   <h1 class="view-title" id="library-title">Library</h1>
-  <p class="view-lede">What fibres are, how they behave, and how to look after them.</p>
+  <p class="view-lede">What fibres are, what labels and claims mean, and how to look after your clothes.</p>
   <div class="chips" role="group" aria-label="Library topics">
     <button type="button" class="chip" data-sub="lib-fibres" aria-pressed="true">Fibres</button>
     <button type="button" class="chip" data-sub="lib-care" aria-pressed="false">Care</button>
@@ -82,7 +82,6 @@
   <div class="sub" id="lib-care" hidden></div>
   <div class="sub" id="lib-symbols" hidden></div>
   <div class="sub" id="lib-privacy" hidden></div>
-  <p class="soon">Coming soon: certifications, chemical finishes and sustainability guides.</p>
 </section>
 
 <!-- ============ WARDROBE ============ -->
@@ -130,7 +129,7 @@
 
 <footer class="site-footer">
   <p>Guidance only. A fabric label can't show how well a garment is made, which chemicals were used or how ethically it was produced.</p>
-  <p><a href="#library" data-open-sub="lib-privacy">Privacy</a><span id="feedback-link-wrap" hidden> · <a id="feedback-link" href="#" target="_blank" rel="noopener">Send feedback</a></span> · Version 3.0</p>
+  <p><a href="#library" data-open-sub="lib-privacy">Privacy</a><span id="feedback-link-wrap" hidden> · <a id="feedback-link" href="#" target="_blank" rel="noopener">Send feedback</a></span> · Version <span id="app-version">3.0</span></p>
 </footer>
 
 <nav class="bottom-nav" aria-label="Main">
@@ -146,6 +145,7 @@
 <script src="rules.js"></script>
 <script src="guides.js"></script>
 <script src="app.js"></script>
+<script src="library-guides.js"></script>
 <script>
   // Offline support: register the service worker (see sw.js)
   if ('serviceWorker' in navigator) {

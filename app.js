@@ -34,7 +34,8 @@ const KEYS = {
   mode: 'fc-mode',
   analyticsOff: 'fc-analytics-off',
   firstOpen: 'fc-first-open',
-  lastOpen: 'fc-last-open'
+  lastOpen: 'fc-last-open',
+  wardrobeFor: 'fc-wardrobe-for'
 };
 
 // ============================================
@@ -111,13 +112,15 @@ $$('[data-open-sub]').forEach(a => a.addEventListener('click', () => setTimeout(
 // ============================================
 
 // Words that start a new part of the label ("Lining: 100% viscose").
-const PART_RE = /\b(sleeve lining|body lining|pocket lining|shell|outer(?: fabric)?|outside|main(?: fabric| body)?|body|self|fabric(?: ?[1-9](?![\d.%]))?|lining(?: ?[1-9](?![\d.%]))?|lined|pocketing|trim(?:ming)?|contrast|rib(?:bing)?|filling|fill|padding|wadding|insulation)\s*(?::|-(?=\s)|(?=\s*\d))/g;
+const PART_RE = /\b(sleeve lining|body lining|pocket lining|shell|outer(?: fabric)?|outside|main(?: fabric| body)?|body|self|fabric(?: ?[1-9](?![\d.%]))?|lining(?: ?[1-9](?![\d.%]))?|lined|pocketing|trim(?:ming)?|contrast|rib(?:bing)?|filling|fill|padding|wadding|insulation|coating|backing|base(?: fabric)?)\s*(?::|-(?=\s)|(?=\s*\d))/g;
 
 function partKind(word) {
   if (/sleeve lining/.test(word)) return { kind: 'lining', label: 'Sleeve lining' };
   if (/lining|lined/.test(word)) return { kind: 'lining', label: 'Lining' };
   if (/fill|padding|wadding|insulation/.test(word)) return { kind: 'filling', label: 'Filling' };
   if (/trim|contrast|rib|pocket/.test(word)) return { kind: 'trim', label: 'Trim' };
+  if (/backing|base/.test(word)) return { kind: 'backing', label: 'Backing fabric' };
+  if (/coating/.test(word)) return { kind: 'main', label: 'Coating' };
   return { kind: 'main', label: 'Main fabric' };
 }
 
@@ -187,7 +190,10 @@ function parseFibres(text) {
 
 // Splits a whole label into parts (main fabric, lining, filling...).
 function parseLabel(input) {
-  const text = input.toLowerCase().replace(/\s+/g, ' ').replace(/[–—]/g, '-').trim();
+  let text = input.toLowerCase().replace(/\s+/g, ' ').replace(/[–—]/g, '-').trim();
+  // "50/50 cotton polyester" or "65/35 polyester/cotton" -> "50% cotton, 50% polyester"
+  text = text.replace(/\b(\d{1,3})\s*\/\s*(\d{1,3})\s*%?\s+([a-zà-ÿ]+)\s*[\/,&+-]?\s*(?:and\s+)?([a-zà-ÿ]+)/g,
+    (all, a, b, f1, f2) => (+a + +b === 100 ? `${a}% ${f1}, ${b}% ${f2}` : all));
   const heads = [];
   let m;
   PART_RE.lastIndex = 0;
@@ -205,6 +211,14 @@ function parseLabel(input) {
     const total = Math.round(fibres.reduce((a, f) => a + f.pct, 0) * 10) / 10;
     return { ...info, fibres, total };
   }).filter(p => p.fibres.length > 0);
+  // Just a fibre name with no percentage ("cashmere"): read it as 100%.
+  if (!parts.length) {
+    const only = lookupFibre(text);
+    if (only && text.replace(/[^a-zà-ÿ]/g, '').length <= only.alias.replace(/[^a-zà-ÿ]/g, '').length + 4) {
+      parts.push({ kind: 'main', label: 'Main fabric', total: 100, assumed: true,
+        fibres: [{ raw: only.alias, pct: 100, key: only.key, alias: only.alias }] });
+    }
+  }
   // Two parts both called "main" (e.g. "Fabric 1", "Fabric 2"): label them in order.
   let n = 0;
   parts.forEach(p => { if (p.kind === 'main' && parts.filter(q => q.kind === 'main').length > 1) p.label = `Fabric ${++n}`; });
@@ -227,7 +241,15 @@ function amountsFor(fibres) {
 }
 
 function shareOf(spec, ctx) {
-  // spec like "wool|luxury_wool" or "natural|regen"
+  // spec like "wool|luxury_wool" or "natural|regen".
+  // "fill:down" reads the filling part instead of the main fabric;
+  // "fill:any" is the filling's total (0 when no filling was entered).
+  if (spec.startsWith('fill:')) {
+    const fill = ctx.fill || { amounts: amountsFor([]), fibres: [] };
+    const rest = spec.slice(5);
+    if (rest === 'any') return fill.fibres.reduce((s, f) => s + f.pct, 0);
+    return shareOf(rest, fill);
+  }
   return spec.split('|').reduce((sum, name) => {
     if (name in ctx.amounts) return sum + ctx.amounts[name];
     const keys = FIBRE_GROUPS[name] || [name];
@@ -271,6 +293,14 @@ function expectations(fibres) {
     label: RATING_LABELS[k],
     word: ratingWord(rated.reduce((s, f) => s + FIBRE_PROPS[f.key][k] * f.pct, 0) / tot)
   }));
+}
+
+// Leather and down need care that the fibre-based note would get wrong.
+function specialCare(ctx, globalRule) {
+  if (globalRule && shareOf('leather', ctx) >= 50) return 'Leather usually needs specialist cleaning; keep it away from direct heat and condition it now and then. Always follow the care label.';
+  if (globalRule) return 'Wipe clean where possible, and keep faux leather away from heat. Always follow the care label.';
+  if (ctx.fill && shareOf('fill:down|feather', ctx) >= 50) return 'Down needs washing rarely, on a gentle cycle with a down-friendly detergent, then thorough drying on low heat so it doesn\'t clump. Always follow the care label.';
+  return null;
 }
 
 function careNote(fibres) {
@@ -321,7 +351,7 @@ function otherPartNotes(parts, main) {
 
 function assess(garment, parts) {
   const analysis = garment.analysis;
-  const checks = GARMENT_CHECKS[analysis] || GARMENT_CHECKS.default;
+  const checks = GARMENT_CHECKS[garment.checks || analysis] || GARMENT_CHECKS.default;
   const base = { garment, parts, checks };
 
   if (!parts.length) {
@@ -339,9 +369,13 @@ function assess(garment, parts) {
     return { ...base, main, unknown, verdict: 'unclear', title: "We didn't recognise every fibre",
       problem: 'Check the spelling, or tap a suggestion below.' };
   }
-  const ctx = { amounts, fibres: main.fibres };
+  const fillPart = parts.find(p => p.kind === 'filling');
+  const ctx = { amounts, fibres: main.fibres,
+    fill: fillPart ? { amounts: amountsFor(fillPart.fibres), fibres: fillPart.fibres } : null };
   const rules = SUITABILITY_RULES[analysis] || SUITABILITY_RULES.default;
-  const rule = rules.find(r => allHold(r.when, ctx) && (!r.any || r.any.some(g => allHold(g, ctx))));
+  const match = r => allHold(r.when, ctx) && (!r.any || r.any.some(g => allHold(g, ctx)));
+  const globalRule = GLOBAL_RULES.find(match);
+  const rule = globalRule || rules.find(match);
   const reasons = [];
   (rule.reasons || []).forEach(r => {
     let text = r;
@@ -352,7 +386,7 @@ function assess(garment, parts) {
     ...base, main, unknown, ctx,
     verdict: rule.verdict, title: fillIn(rule.title, ctx),
     plus: fillIn(rule.plus || '', ctx), watch: fillIn(rule.watch || '', ctx),
-    reasons, ratings: expectations(main.fibres), care: careNote(main.fibres),
+    reasons, ratings: globalRule ? null : expectations(main.fibres), care: specialCare(ctx, globalRule) || careNote(main.fibres),
     risks: riskNotes(ctx), env: envNotes(ctx), others: otherPartNotes(parts, main)
   };
 }
@@ -368,6 +402,17 @@ GARMENTS.forEach(g => g.items.forEach(i => { GARMENT_BY_VALUE[i.value] = i; }));
   sel.insertAdjacentHTML('beforeend', GARMENTS.map(g =>
     `<optgroup label="${esc(g.group)}">${g.items.map(i => `<option value="${esc(i.value)}">${esc(i.label)}</option>`).join('')}</optgroup>`).join(''));
 })();
+
+// The hint under the label box changes for garments where a second part matters most.
+const DEFAULT_HINT = $('#label-hint') ? $('#label-hint').innerHTML : '';
+$('#garment-type').addEventListener('change', () => {
+  const g = GARMENT_BY_VALUE[$('#garment-type').value];
+  const hint = $('#label-hint');
+  if (!hint) return;
+  hint.innerHTML = g && g.analysis === 'puffer'
+    ? 'Include the filling. It decides the warmth, e.g. "Shell: 100% polyamide. Filling: 90% down, 10% feather".'
+    : DEFAULT_HINT;
+});
 
 function currentMode() { return ($('input[name="mode"]:checked') || {}).value || 'shop'; }
 (function restoreMode() {
@@ -420,6 +465,18 @@ function fibreRow(f) {
     <span class="fam">${esc(FAMILIES[fib.family].label)}</span><span class="fx-role">${esc(fib.role)}${esc(note)}</span></li>`;
 }
 
+// Three-step scale: Think twice / Worth considering / Strong match.
+// Bars fill up to the step, and the matching word is marked, so the answer
+// doesn't rely on colour alone.
+function scaleHtml(verdict) {
+  const v = VERDICTS[verdict];
+  const steps = ['poor', 'tradeoffs', 'well'];
+  return `<div class="scale" role="img" aria-label="Fabric match: ${esc(v.label)}, ${v.step} of 3">
+    <div class="scale-bars">${steps.map((s, i) => `<span class="${i < v.step ? 'on' : ''}"></span>`).join('')}</div>
+    <div class="scale-words" aria-hidden="true">${steps.map(s => `<span class="${s === verdict ? 'here' : ''}">${esc(VERDICTS[s].label)}</span>`).join('')}</div>
+  </div>`;
+}
+
 function renderResult(r) {
   const out = $('#check-result');
   const mode = currentMode();
@@ -448,7 +505,8 @@ function renderResult(r) {
 
   out.innerHTML = `
   <div class="answer v-${r.verdict}">
-    <p class="v-pill">${esc(v.label)} <span class="v-for">· ${esc(r.garment.label.toLowerCase())}</span></p>
+    ${scaleHtml(r.verdict)}
+    <p class="v-nudge">${esc(v.nudge)} <span class="v-for">(${esc(r.garment.label.toLowerCase())})</span></p>
     <h2 class="answer-title">${esc(r.title)}</h2>
     <ul class="quick">
       <li><span class="q-k">Strength</span>${esc(r.plus)}</li>
@@ -565,7 +623,8 @@ function renderSavedFinds() {
     const date = new Date(f.date);
     const when = isNaN(date) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     const link = safeLink(f.link);
-    const meta = [f.retailer, f.price].filter(Boolean).map(esc).join(' · ');
+    const price = /^\d+(\.\d{1,2})?$/.test(String(f.price).trim()) ? '£' + String(f.price).trim() : f.price;
+    const meta = [f.retailer, price].filter(Boolean).map(esc).join(' · ');
     return `<article class="saved-card v-${verdict}" data-id="${esc(f.id)}">
       <p class="v-pill">${esc(VERDICTS[verdict].label)}</p>
       <h2 class="saved-name">${esc(f.name || f.garmentLabel || 'Saved find')}</h2>
@@ -661,8 +720,33 @@ let currentSeason = 'foundation';
 
 const itemId = (season, cat, item) => `${season}__${cat}__${item}`; // same format as before the rename
 
+const WARDROBE_FOR = { all: 'Everyone', women: 'Women', men: 'Men' };
+const FOR_TAG = { women: 'Womenswear', men: 'Menswear' };
+const shows = (it, who) => !it.for || who === 'all' || it.for === who;
+
 function renderWardrobe() {
   const ticks = store.get(KEYS.checklist, {});
+  let who = store.get(KEYS.wardrobeFor, 'all');
+  if (!WARDROBE_FOR[who]) who = 'all';
+
+  // The "Show pieces for" switch is built here so index.html doesn't need to change.
+  let forBox = $('#wardrobe-for');
+  if (!forBox) {
+    forBox = document.createElement('div');
+    forBox.id = 'wardrobe-for';
+    forBox.className = 'chips for-chips';
+    forBox.setAttribute('role', 'group');
+    forBox.setAttribute('aria-label', 'Show pieces for');
+    $('#season-chips').before(forBox);
+  }
+  forBox.innerHTML = '<span class="chips-label">Show pieces for</span>' + Object.keys(WARDROBE_FOR).map(k =>
+    `<button type="button" class="chip" data-for="${k}" aria-pressed="${k === who}">${WARDROBE_FOR[k]}</button>`).join('');
+  $$('#wardrobe-for .chip').forEach(c => c.addEventListener('click', () => {
+    store.set(KEYS.wardrobeFor, c.dataset.for);
+    track('wardrobe-for', { for: c.dataset.for });
+    renderWardrobe();
+  }));
+
   $('#season-chips').innerHTML = Object.keys(CAPSULE).map(s =>
     `<button type="button" class="chip" data-season="${esc(s)}" aria-pressed="${s === currentSeason}">${esc(SEASON_NAMES[s] || s)}</button>`).join('');
   $$('#season-chips .chip').forEach(c => c.addEventListener('click', () => { currentSeason = c.dataset.season; renderWardrobe(); }));
@@ -670,24 +754,30 @@ function renderWardrobe() {
   const data = CAPSULE[currentSeason];
   let total = 0, owned = 0;
   Object.entries(CAPSULE).forEach(([s, season]) => season.categories.forEach(cat => cat.items.forEach(it => {
+    if (!shows(it, who)) return;
     total++; if (ticks[itemId(s, cat.name, it.name)]) owned++;
   })));
   $('#owned-count').textContent = `You have ticked ${owned} of ${total} pieces across all seasons.`;
 
-  $('#capsule-content').innerHTML = `<p class="capsule-intro">${esc(data.intro)}</p>` + data.categories.map(cat => `
+  $('#capsule-content').innerHTML = `<p class="capsule-intro">${esc(data.intro)}</p>` + data.categories.map(cat => {
+    const items = cat.items.filter(it => shows(it, who));
+    if (!items.length) return '';
+    return `
     <h2 class="cat-title">${esc(cat.name)}</h2>
-    <ul class="items">${cat.items.map(it => {
+    <ul class="items">${items.map(it => {
       const id = itemId(currentSeason, cat.name, it.name);
       const has = !!ticks[id];
+      const tag = it.for && who === 'all' ? ` <span class="for-tag">${FOR_TAG[it.for]}</span>` : '';
       return `<li class="item ${has ? 'owned' : ''}">
         <div class="item-main">
-          <p class="item-name">${esc(it.name)}${it.essential ? ' <span class="ess">Essential</span>' : ''}</p>
+          <p class="item-name">${esc(it.name)}${it.essential ? ' <span class="ess">Essential</span>' : ''}${tag}</p>
           <p class="item-desc">${esc(it.desc)}</p>
           <p class="item-spec"><span class="q-k">Look for</span>${it.spec}</p>
         </div>
         <button type="button" class="tick" data-id="${esc(id)}" aria-pressed="${has}" aria-label="I have: ${esc(it.name)}"><span aria-hidden="true">${has ? '✓' : ''}</span></button>
       </li>`;
-    }).join('')}</ul>`).join('');
+    }).join('')}</ul>`;
+  }).join('');
   $$('#capsule-content .tick').forEach(b => b.addEventListener('click', () => {
     const t = store.get(KEYS.checklist, {});
     if (t[b.dataset.id]) delete t[b.dataset.id]; else t[b.dataset.id] = true;
@@ -759,9 +849,10 @@ function renderPrivacy() {
 function renderShop() {
   $('#shop-guides').innerHTML = `<p class="intro">What to look for, garment by garment.</p>` + Object.values(MATERIAL_GUIDES).map(m => `
     <details class="card"><summary><span class="card-title">${esc(m.name)}</span><span class="card-sub">${esc(m.sub)}</span></summary>
-      <h3 class="mini">Good compositions</h3>${listHtml(m.ideal, 'good-list')}
-      <h3 class="mini">Practical note</h3><p>${m.weight_note}</p>
-      <h3 class="mini">Be cautious of</h3>${listHtml(m.avoid, 'avoid-list')}</details>`).join('');
+      <h2 class="mini">${m.idealTitle || 'Good compositions'}</h2>${listHtml(m.ideal, 'good-list')}
+      <h2 class="mini">Practical note</h2><p>${m.weight_note}</p>
+      ${m.extra || ''}
+      <h2 class="mini">Watch for</h2>${listHtml(m.avoid, 'avoid-list')}</details>`).join('');
 
   $('#shop-online').innerHTML = `<p class="intro">You can't touch the fabric online, but the listing, photos and reviews tell you a lot.</p>` +
     ONLINE_GUIDE.map((g, i) => `<div class="step"><span class="step-n">${i + 1}</span><div><h2 class="step-title">${esc(g.title)}</h2><p>${esc(g.body)}</p></div></div>`).join('');
@@ -790,3 +881,6 @@ if (CONFIG.feedbackUrl && /^https:\/\//.test(CONFIG.feedbackUrl)) {
 }
 loadAnalytics();
 showView(location.hash.slice(1) || 'check');
+
+// Footer version, from config.js
+if ($('#app-version') && CONFIG.version) $('#app-version').textContent = CONFIG.version;
