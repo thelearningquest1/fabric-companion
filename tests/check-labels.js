@@ -74,7 +74,15 @@ const CASES = [
   ['tshirt', '65/35 polyester/cotton', 'tradeoffs'],
   ['tshirt', '100% cotton / coton / algodón / Baumwolle', 'well'],
   ['scarf', '100% silk', 'well'],
-  ['jumper', '35% wool 35% alpaca 30% polyamide', 'well']
+  ['jumper', '35% wool 35% alpaca 30% polyamide', 'well'],
+  // Women/Men garment types added in v3.10
+  ['overshirt', '100% wool', 'well'],
+  ['overshirt', '100% cotton', 'well'],
+  ['overshirt', '100% polyester', 'tradeoffs'],
+  ['vest', '100% cotton', 'well'],
+  ['bodysuit', '95% cotton, 5% elastane', 'well'],
+  ['baselayer', '100% merino wool', 'well'],
+  ['swimwear', '100% polyester', 'well']
 ];
 
 let failed = 0;

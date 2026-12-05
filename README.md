@@ -28,7 +28,7 @@ A free, installable web app that helps people check a garment's fabric before bu
 | `app.js` | Logic only |
 | `sw.js` | Offline support |
 | `manifest.webmanifest` | Name, icon and colours for installing |
-| `tests/check-labels.js` | Checks 57 sample labels still give the expected answer |
+| `tests/check-labels.js` | Checks 64 sample labels still give the expected answer |
 
 ## Deploy on GitHub Pages
 

@@ -397,16 +397,18 @@ function assess(garment, parts) {
 const GARMENT_BY_VALUE = {};
 GARMENTS.forEach(g => g.items.forEach(i => { GARMENT_BY_VALUE[i.value] = i; }));
 
-// "Shopping for" (Everyone / Women / Men) is one choice shared with the
+// "Shopping for" (Women / Men) is one choice shared with the
 // Wardrobe. Women-only garment types (dress, bra…) are hidden for "Men".
-function currentWho() { const w = store.get(KEYS.wardrobeFor, 'all'); return ['all', 'women', 'men'].includes(w) ? w : 'all'; }
+// Women or Men, like an online shop. Women is the starting choice; anyone who
+// had the old "Everyone" option saved also starts on Women.
+function currentWho() { return store.get(KEYS.wardrobeFor, 'women') === 'men' ? 'men' : 'women'; }
 function fillGarments() {
   const sel = $('#garment-type');
   const keep = sel.value, who = currentWho();
-  const fits = i => !i.for || who === 'all' || i.for === who;
+  const fits = i => !i.for || i.for === who;
   sel.innerHTML = '<option value="">Choose a garment…</option>' + GARMENTS.map(g => {
     const items = g.items.filter(fits);
-    return items.length ? `<optgroup label="${esc(g.group)}">${items.map(i => `<option value="${esc(i.value)}">${esc(i.label)}</option>`).join('')}</optgroup>` : '';
+    return items.length ? `<optgroup label="${esc(g.group)}">${items.map(i => `<option value="${esc(i.value)}">${esc((i.labels && i.labels[who]) || i.label)}</option>`).join('')}</optgroup>` : '';
   }).join('');
   sel.value = GARMENT_BY_VALUE[keep] && fits(GARMENT_BY_VALUE[keep]) ? keep : '';
 }
@@ -414,7 +416,7 @@ function fillGarments() {
 function setGarment(value) {
   const g = GARMENT_BY_VALUE[value];
   if (!g) return;
-  if (g.for && currentWho() !== 'all' && g.for !== currentWho()) setWho('all');
+  if (g.for && g.for !== currentWho()) setWho(g.for);
   $('#garment-type').value = value;
 }
 function setWho(who) {
@@ -751,19 +753,17 @@ let currentSeason = 'foundation';
 
 const itemId = (season, cat, item) => `${season}__${cat}__${item}`; // same format as before the rename
 
-const WARDROBE_FOR = { all: 'Everyone', women: 'Women', men: 'Men' };
+const WARDROBE_FOR = { women: 'Women', men: 'Men' };
 const FOR_TAG = { women: 'Womenswear', men: 'Menswear' };
 const SHOWING = {
-  all: 'Showing: <strong>everyone\'s wardrobe</strong>. Pieces just for women or just for men are tagged.',
   women: 'Showing: <strong>women\'s wardrobe</strong>. Shared pieces plus pieces just for women.',
   men: 'Showing: <strong>men\'s wardrobe</strong>. Shared pieces plus pieces just for men.'
 };
-const shows = (it, who) => !it.for || who === 'all' || it.for === who;
+const shows = (it, who) => !it.for || it.for === who;
 
 function renderWardrobe() {
   const ticks = store.get(KEYS.checklist, {});
-  let who = store.get(KEYS.wardrobeFor, 'all');
-  if (!WARDROBE_FOR[who]) who = 'all';
+  const who = currentWho();
 
   // The "Show pieces for" switch is built here so index.html doesn't need to change.
   let forBox = $('#wardrobe-for');
@@ -775,7 +775,7 @@ function renderWardrobe() {
   }
   // A segmented switch that looks different from the season chips, plus a
   // banner that says in words which wardrobe is showing.
-  forBox.innerHTML = '<p class="field-label who-label" id="for-label">Whose wardrobe?</p><div class="seg-row seg-3 who-row" role="group" aria-labelledby="for-label">' +
+  forBox.innerHTML = '<p class="field-label who-label" id="for-label">Whose wardrobe?</p><div class="seg-row who-row" role="group" aria-labelledby="for-label">' +
     Object.keys(WARDROBE_FOR).map(k =>
       `<button type="button" class="who-btn" data-for="${k}" aria-pressed="${k === who}">${WARDROBE_FOR[k]}</button>`).join('') +
     `</div><p class="showing" role="status">${SHOWING[who]}</p>`;
@@ -794,7 +794,7 @@ function renderWardrobe() {
     if (!shows(it, who)) return;
     total++; if (ticks[itemId(s, cat.name, it.name)]) owned++;
   })));
-  $('#owned-count').textContent = `You have ticked ${owned} of ${total} pieces${who === 'all' ? '' : ` in the ${who === 'men' ? 'men' : 'women'}'s wardrobe`}, across all seasons.`;
+  $('#owned-count').textContent = `You have ticked ${owned} of ${total} pieces in the ${who === 'men' ? 'men' : 'women'}'s wardrobe, across all seasons.`;
 
   $('#capsule-content').innerHTML = `<p class="capsule-intro">${esc(data.intro)}</p>` + data.categories.map(cat => {
     const items = cat.items.filter(it => shows(it, who));
@@ -804,7 +804,7 @@ function renderWardrobe() {
     <ul class="items">${items.map(it => {
       const id = itemId(currentSeason, cat.name, it.name);
       const has = !!ticks[id];
-      const tag = it.for && who === 'all' ? ` <span class="for-tag">${FOR_TAG[it.for]}</span>` : '';
+      const tag = '';
       return `<li class="item ${has ? 'owned' : ''}">
         <div class="item-main">
           <p class="item-name">${esc(it.name)}${it.essential ? ' <span class="ess">Essential</span>' : ''}${tag}</p>

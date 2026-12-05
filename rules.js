@@ -50,9 +50,12 @@ const VERDICTS = {
 
 const GARMENTS = [
   { group: 'Tops', items: [
-    { value: 'tshirt', label: 'T-shirt / top', analysis: 'tshirt' },
+    { value: 'tshirt', labels: { men: 'T-shirt', women: 'T-shirt / top' }, label: 'T-shirt / top', analysis: 'tshirt' },
+    { value: 'bodysuit', for: 'women', label: 'Bodysuit', analysis: 'tshirt' },
+    { value: 'vest', for: 'men', label: 'Vest / undershirt', analysis: 'tshirt' },
     { value: 'longsleeve', label: 'Long-sleeve top', analysis: 'tshirt' },
-    { value: 'shirt', label: 'Shirt / blouse', analysis: 'shirt' },
+    { value: 'shirt', labels: { men: 'Shirt', women: 'Shirt / blouse' }, label: 'Shirt / blouse', analysis: 'shirt' },
+    { value: 'overshirt', label: 'Overshirt / shacket', analysis: 'overshirt', checks: 'shirt' },
     { value: 'camisole', for: 'women', label: 'Camisole / vest top', analysis: 'shirt' },
     { value: 'polo', label: 'Polo shirt', analysis: 'tshirt', checks: 'polo' },
     { value: 'sweatshirt', label: 'Sweatshirt / hoodie', analysis: 'tshirt' }
@@ -68,12 +71,12 @@ const GARMENTS = [
     { value: 'trousers', label: 'Tailored trousers', analysis: 'trousers' },
     { value: 'chinos', label: 'Chinos / casual trousers', analysis: 'trousers' },
     { value: 'shorts', label: 'Shorts', analysis: 'trousers' },
-    { value: 'leggings', label: 'Leggings', analysis: 'activewear' }
+    { value: 'leggings', for: 'women', label: 'Leggings', analysis: 'activewear' }
   ]},
   { group: 'Dresses & skirts', items: [
     { value: 'dress', for: 'women', label: 'Dress', analysis: 'dress' },
     { value: 'skirt', for: 'women', label: 'Skirt', analysis: 'dress' },
-    { value: 'jumpsuit', label: 'Jumpsuit', analysis: 'dress' }
+    { value: 'jumpsuit', for: 'women', label: 'Jumpsuit', analysis: 'dress' }
   ]},
   { group: 'Tailoring & outerwear', items: [
     { value: 'blazer', label: 'Blazer / suit jacket', analysis: 'blazer' },
@@ -85,16 +88,17 @@ const GARMENTS = [
   ]},
   { group: 'Everyday & accessories', items: [
     { value: 'activewear', label: 'Activewear / sportswear', analysis: 'activewear' },
+    { value: 'baselayer', label: 'Thermal / base layer', analysis: 'activewear' },
     { value: 'loungewear', label: 'Loungewear / pyjamas', analysis: 'tshirt' },
     { value: 'socks', label: 'Socks', analysis: 'hosiery' },
-    { value: 'underwear', label: 'Underwear', analysis: 'hosiery' },
+    { value: 'underwear', labels: { men: 'Underwear (boxers / briefs)', women: 'Underwear (knickers / briefs)' }, label: 'Underwear', analysis: 'hosiery' },
     { value: 'bra', for: 'women', label: 'Bra', analysis: 'bra' },
-    { value: 'swimwear', label: 'Swimwear', analysis: 'swim' },
+    { value: 'swimwear', labels: { men: 'Swim shorts / trunks', women: 'Swimsuit / bikini' }, label: 'Swimwear', analysis: 'swim' },
     { value: 'tights', for: 'women', label: 'Tights', analysis: 'tights' },
     { value: 'scarf', label: 'Scarf', analysis: 'jumper' },
     { value: 'hat', label: 'Hat / beanie', analysis: 'jumper' },
     { value: 'gloves', label: 'Gloves', analysis: 'jumper' },
-    { value: 'tie', label: 'Tie', analysis: 'tie' }
+    { value: 'tie', for: 'men', label: 'Tie', analysis: 'tie' }
   ]}
 ];
 
@@ -548,6 +552,27 @@ const SUITABILITY_RULES = {
       reasons: ['For bras, fit and construction (band, straps, cups) matter far more than the fibre mix.'] }
   ],
 
+  overshirt: [
+    { when: ['wool|luxury_wool >= 50'],
+      verdict: 'well', title: 'A warm wool overshirt',
+      plus: 'Warm, breathable and holds its shape',
+      watch: 'Usually needs a gentle wash or dry clean',
+      reasons: ['Wool gives warmth without much weight and resists creasing, so it works as a light jacket.'] },
+    { when: ['cotton|linen_hemp >= 70'],
+      verdict: 'well', title: 'A sturdy cotton overshirt',
+      plus: 'Breathable, tough and easy to wash',
+      watch: 'Less warm than wool; can crease',
+      reasons: ['Cotton twill, canvas and corduroy are hard-wearing and soften with washing. Heavier fabric works better as a jacket layer.'] },
+    { when: ['synthetic >= 50'],
+      verdict: 'tradeoffs', title: 'Easy-care, less breathable',
+      plus: 'Holds its shape and dries fast',
+      watch: 'Can feel warm and may pill',
+      reasons: ['A mostly synthetic overshirt is easy to care for but breathes less than cotton or wool.'] },
+    { verdict: 'tradeoffs', title: 'A mixed blend',
+      plus: 'Combines properties of each fibre',
+      watch: 'Check the weight and stitching',
+      reasons: ['Mixed blends vary a lot. For an overshirt, a heavier, tightly woven fabric usually lasts longer.'] }
+  ],
   default: [
     { when: ['natural|regen >= 80'], verdict: 'well', title: 'Mostly natural or plant-based', plus: 'Generally breathable', watch: 'Check the care label', reasons: [] },
     { when: ['synthetic >= 50'], verdict: 'tradeoffs', title: 'Mostly synthetic', plus: 'Usually strong and easy-care', watch: 'Absorbs little moisture', reasons: [] },

@@ -241,6 +241,7 @@ const CAPSULE = {
           { name: 'White or pale blue cotton shirt', essential: true, desc: 'Worn open as a layer or buttoned under a jacket.', spec: '100% cotton poplin or oxford. Two-ply if possible.' },
           { name: 'Polo shirt', essential: false, desc: 'Smarter than a tee, easier than a shirt.', spec: 'Cotton piqué, or cotton with some polyester for easier care.' },
           { name: 'Striped long-sleeve top', essential: false, desc: 'Heavy enough to wear on its own.', spec: '100% cotton, mid-weight jersey.' },
+          { name: 'Blouse', essential: false, for: 'women', desc: 'A soft, drapey top for work or evenings.', spec: 'Silk, viscose, lyocell or a cotton voile. Polyester is easier to care for but breathes less.' },
           { name: 'Silk or lyocell camisole', essential: false, for: 'women', desc: 'Under jackets and knits, or alone with trousers.', spec: '100% silk, or lyocell for easier care.' }
         ]
       },
@@ -269,7 +270,9 @@ const CAPSULE = {
       {
         name: 'Underwear & basics',
         items: [
-          { name: 'Everyday underwear', essential: true, desc: 'Comfortable, breathable basics you replace regularly.', spec: 'Mostly cotton, or modal/lyocell with a little elastane for softness and stretch.' },
+          { name: 'Boxers or briefs', essential: true, for: 'men', desc: 'Comfortable, breathable basics you replace regularly.', spec: 'Mostly cotton, or modal/lyocell with a little elastane for softness and stretch. A soft, covered waistband lasts longer.' },
+          { name: 'Knickers or briefs', essential: true, for: 'women', desc: 'Comfortable, breathable basics you replace regularly.', spec: 'A cotton gusset is usual; the rest cotton, or modal/lyocell with a little elastane.' },
+          { name: 'Vest or undershirt', essential: false, for: 'men', desc: 'Worn under shirts to absorb sweat and keep shirts cleaner.', spec: 'Cotton or merino. Fine cotton rib is common.' },
           { name: 'Everyday socks', essential: true, desc: 'A small set in one or two colours, so they pair easily.', spec: 'Cotton or wool with some polyamide for strength, plus a little elastane.' },
           { name: 'Everyday bra', essential: false, for: 'women', desc: 'A smooth one that works under t-shirts.', spec: 'Polyamide or polyester with elastane for support, or cotton for softness.' }
         ]
@@ -278,7 +281,8 @@ const CAPSULE = {
         name: 'Shoes',
         items: [
           { name: 'Everyday trainers', essential: true, desc: 'Clean, simple and comfortable for daily wear.', spec: 'Leather uppers usually last longer and are easy to wipe clean; canvas or knit uppers are lighter and cooler. Check the sole is stitched or firmly bonded.' },
-          { name: 'Smart shoes', essential: true, desc: 'Derbies, Oxfords, loafers or smart flats for work and occasions.', spec: 'Full-grain leather lasts longest and can be polished and resoled. Look for a stitched sole if your budget allows. Good non-leather versions exist for vegan shoppers.' },
+          { name: 'Derby, Oxford or loafer shoes', essential: true, for: 'men', desc: 'For work, interviews and occasions. Black or dark brown goes with most suits.', spec: 'Full-grain leather lasts longest and can be polished and resoled. Look for a stitched sole if your budget allows. Good non-leather versions exist for vegan shoppers.' },
+          { name: 'Smart shoes', essential: true, for: 'women', desc: 'Loafers, low heels or smart flats for work and occasions.', spec: 'Full-grain leather lasts longest and can be repaired. Check heel tips and soles can be replaced. Good non-leather versions exist for vegan shoppers.' },
           { name: 'Ankle boots', essential: false, desc: 'Chelsea, desert or lace-up. Work with jeans and trousers.', spec: 'Full-grain leather or suede (suede marks more easily). Rubber soles grip better in the wet than leather soles.' },
           { name: 'Ballet flats', essential: false, for: 'women', desc: 'For tailored looks and warmer days.', spec: 'Soft leather, or a well-made non-leather alternative. Check the sole is not paper-thin.' }
         ]
@@ -316,7 +320,8 @@ const CAPSULE = {
         name: 'Outerwear',
         items: [
           { name: 'Trench coat or mac', essential: true, desc: 'Knee or mid-thigh length, in stone, beige or navy.', spec: 'Cotton gabardine, or cotton–polyester for water resistance and fewer creases.' },
-          { name: 'Light jacket', essential: false, desc: 'Overshirt, chore jacket or light blazer for days a coat is too much.', spec: 'Cotton twill or canvas, light wool, or a cotton blend.' }
+          { name: 'Light jacket', essential: false, desc: 'Chore jacket, denim jacket or light blazer for days a coat is too much.', spec: 'Cotton twill or canvas, light wool, or a cotton blend.' },
+          { name: 'Overshirt', essential: false, for: 'men', desc: 'A heavier shirt worn open over a tee or buttoned as a light jacket.', spec: 'Cotton twill, corduroy, wool or a wool blend.' }
         ]
       }
     ]
@@ -330,6 +335,7 @@ const CAPSULE = {
         items: [
           { name: 'Linen or cotton shirt', essential: true, desc: 'Short or long sleeve. Loose enough to stay cool.', spec: '100% linen, or a linen–cotton blend.' },
           { name: 'Light cotton t-shirt or vest', essential: true, desc: 'On its own or under linen.', spec: '100% cotton, or cotton with a little elastane.' },
+          { name: 'Short-sleeve shirt', essential: false, for: 'men', desc: 'Camp-collar or button-down, worn untucked in hot weather.', spec: 'Linen, cotton or a linen–cotton blend.' },
           { name: 'Silk or lyocell top', essential: false, for: 'women', desc: 'With trousers or under an open shirt.', spec: '100% silk or lyocell.' }
         ]
       },
@@ -373,7 +379,9 @@ const CAPSULE = {
           { name: 'Merino or cashmere crew jumper', essential: true, desc: 'Camel, navy, grey or cream.', spec: '100% merino, cashmere, or a wool–cashmere blend.' },
           { name: 'Chunky or cable-knit jumper', essential: true, desc: 'For weekends and walks.', spec: 'Wool or lambswool. A little polyamide adds strength.' },
           { name: 'Fine roll-neck', essential: false, desc: 'Under a blazer or coat.', spec: '100% merino wool, fine knit.' },
-          { name: 'Cardigan', essential: false, desc: 'Instead of a jacket on milder days.', spec: 'Wool, cotton or a wool-rich blend.' }
+          { name: 'Cardigan', essential: false, desc: 'Instead of a jacket on milder days.', spec: 'Wool, cotton or a wool-rich blend.' },
+          { name: 'Quarter-zip or knitted polo', essential: false, for: 'men', desc: 'Smart-casual over a shirt or tee.', spec: 'Merino, lambswool or cotton.' },
+          { name: 'Knitted dress', essential: false, for: 'women', desc: 'With boots and tights in the colder months.', spec: 'Wool-rich or merino. Check it springs back after stretching, as heavy knits can drop.' }
         ]
       },
       {
@@ -401,6 +409,7 @@ const CAPSULE = {
         name: 'Knitwear & layers',
         items: [
           { name: 'Heavy roll-neck or crew jumper', essential: true, desc: 'Cream, navy, grey or black.', spec: 'Wool, lambswool or wool–cashmere. Denser, 2-ply knits wear better.' },
+          { name: 'Flannel or brushed-cotton shirt', essential: false, desc: 'A warm shirt on its own or under a jumper.', spec: '100% cotton flannel, or a wool blend.' },
           { name: 'Thermal base layer', essential: true, desc: 'Worn under shirts and knits for warmth without bulk.', spec: '100% merino wool, or a synthetic thermal fabric.' },
           { name: 'Wool tights or leggings', essential: false, for: 'women', desc: 'Under skirts, dresses or trousers in deep cold.', spec: 'Merino or a wool blend with some polyamide and elastane.' }
         ]
