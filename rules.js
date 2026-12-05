@@ -53,7 +53,7 @@ const GARMENTS = [
     { value: 'tshirt', label: 'T-shirt / top', analysis: 'tshirt' },
     { value: 'longsleeve', label: 'Long-sleeve top', analysis: 'tshirt' },
     { value: 'shirt', label: 'Shirt / blouse', analysis: 'shirt' },
-    { value: 'camisole', label: 'Camisole / vest top', analysis: 'shirt' },
+    { value: 'camisole', for: 'women', label: 'Camisole / vest top', analysis: 'shirt' },
     { value: 'polo', label: 'Polo shirt', analysis: 'tshirt', checks: 'polo' },
     { value: 'sweatshirt', label: 'Sweatshirt / hoodie', analysis: 'tshirt' }
   ]},
@@ -61,7 +61,7 @@ const GARMENTS = [
     { value: 'jumper', label: 'Jumper', analysis: 'jumper' },
     { value: 'cardigan', label: 'Cardigan', analysis: 'jumper' },
     { value: 'knittop', label: 'Knitted top / knitted vest / knitted polo', analysis: 'jumper', checks: 'knittop' },
-    { value: 'knitdress', label: 'Knitted dress', analysis: 'jumper', checks: 'knitdress' }
+    { value: 'knitdress', for: 'women', label: 'Knitted dress', analysis: 'jumper', checks: 'knitdress' }
   ]},
   { group: 'Bottoms', items: [
     { value: 'jeans', label: 'Jeans', analysis: 'jeans' },
@@ -71,8 +71,8 @@ const GARMENTS = [
     { value: 'leggings', label: 'Leggings', analysis: 'activewear' }
   ]},
   { group: 'Dresses & skirts', items: [
-    { value: 'dress', label: 'Dress', analysis: 'dress' },
-    { value: 'skirt', label: 'Skirt', analysis: 'dress' },
+    { value: 'dress', for: 'women', label: 'Dress', analysis: 'dress' },
+    { value: 'skirt', for: 'women', label: 'Skirt', analysis: 'dress' },
     { value: 'jumpsuit', label: 'Jumpsuit', analysis: 'dress' }
   ]},
   { group: 'Tailoring & outerwear', items: [
@@ -88,9 +88,9 @@ const GARMENTS = [
     { value: 'loungewear', label: 'Loungewear / pyjamas', analysis: 'tshirt' },
     { value: 'socks', label: 'Socks', analysis: 'hosiery' },
     { value: 'underwear', label: 'Underwear', analysis: 'hosiery' },
-    { value: 'bra', label: 'Bra', analysis: 'bra' },
+    { value: 'bra', for: 'women', label: 'Bra', analysis: 'bra' },
     { value: 'swimwear', label: 'Swimwear', analysis: 'swim' },
-    { value: 'tights', label: 'Tights', analysis: 'tights' },
+    { value: 'tights', for: 'women', label: 'Tights', analysis: 'tights' },
     { value: 'scarf', label: 'Scarf', analysis: 'jumper' },
     { value: 'hat', label: 'Hat / beanie', analysis: 'jumper' },
     { value: 'gloves', label: 'Gloves', analysis: 'jumper' },

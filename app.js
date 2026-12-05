@@ -397,10 +397,41 @@ function assess(garment, parts) {
 const GARMENT_BY_VALUE = {};
 GARMENTS.forEach(g => g.items.forEach(i => { GARMENT_BY_VALUE[i.value] = i; }));
 
-(function fillGarments() {
+// "Shopping for" (Everyone / Women / Men) is one choice shared with the
+// Wardrobe. Women-only garment types (dress, bra…) are hidden for "Men".
+function currentWho() { const w = store.get(KEYS.wardrobeFor, 'all'); return ['all', 'women', 'men'].includes(w) ? w : 'all'; }
+function fillGarments() {
   const sel = $('#garment-type');
-  sel.insertAdjacentHTML('beforeend', GARMENTS.map(g =>
-    `<optgroup label="${esc(g.group)}">${g.items.map(i => `<option value="${esc(i.value)}">${esc(i.label)}</option>`).join('')}</optgroup>`).join(''));
+  const keep = sel.value, who = currentWho();
+  const fits = i => !i.for || who === 'all' || i.for === who;
+  sel.innerHTML = '<option value="">Choose a garment…</option>' + GARMENTS.map(g => {
+    const items = g.items.filter(fits);
+    return items.length ? `<optgroup label="${esc(g.group)}">${items.map(i => `<option value="${esc(i.value)}">${esc(i.label)}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+  sel.value = GARMENT_BY_VALUE[keep] && fits(GARMENT_BY_VALUE[keep]) ? keep : '';
+}
+// Pick a garment from an example or a saved find, widening the list if it is hidden.
+function setGarment(value) {
+  const g = GARMENT_BY_VALUE[value];
+  if (!g) return;
+  if (g.for && currentWho() !== 'all' && g.for !== currentWho()) setWho('all');
+  $('#garment-type').value = value;
+}
+function setWho(who) {
+  store.set(KEYS.wardrobeFor, who);
+  const radio = $(`input[name="who"][value="${who}"]`);
+  if (radio) radio.checked = true;
+  fillGarments();
+  renderWardrobe();
+}
+fillGarments();
+(function restoreWho() {
+  const radio = $(`input[name="who"][value="${currentWho()}"]`);
+  if (radio) radio.checked = true;
+  $$('input[name="who"]').forEach(r => r.addEventListener('change', () => {
+    setWho(r.value);
+    track('shopping-for', { for: r.value });
+  }));
 })();
 
 // The hint under the label box changes for garments where a second part matters most.
@@ -427,7 +458,7 @@ function currentMode() { return ($('input[name="mode"]:checked') || {}).value ||
 
 $$('.example-chip').forEach(chip => chip.addEventListener('click', () => {
   $('#composition-input').value = chip.dataset.fill;
-  if (chip.dataset.garment) $('#garment-type').value = chip.dataset.garment;
+  if (chip.dataset.garment) setGarment(chip.dataset.garment);
   runCheck();
 }));
 
@@ -647,7 +678,7 @@ function renderSavedFinds() {
     });
     $('[data-recheck]', card).addEventListener('click', () => {
       const f = find();
-      if (GARMENT_BY_VALUE[f.garment]) $('#garment-type').value = f.garment;
+      if (GARMENT_BY_VALUE[f.garment]) setGarment(f.garment);
       $('#composition-input').value = f.composition || '';
       location.hash = '#check';
       setTimeout(runCheck, 0);
@@ -744,14 +775,13 @@ function renderWardrobe() {
   }
   // A segmented switch that looks different from the season chips, plus a
   // banner that says in words which wardrobe is showing.
-  forBox.innerHTML = '<p class="seg-label" id="for-label">Whose wardrobe?</p><div class="seg" role="group" aria-labelledby="for-label">' +
+  forBox.innerHTML = '<p class="field-label who-label" id="for-label">Whose wardrobe?</p><div class="seg-row seg-3 who-row" role="group" aria-labelledby="for-label">' +
     Object.keys(WARDROBE_FOR).map(k =>
-      `<button type="button" class="chip seg-btn" data-for="${k}" aria-pressed="${k === who}">${k === who ? '<span aria-hidden="true">✓ </span>' : ''}${WARDROBE_FOR[k]}</button>`).join('') +
+      `<button type="button" class="who-btn" data-for="${k}" aria-pressed="${k === who}">${WARDROBE_FOR[k]}</button>`).join('') +
     `</div><p class="showing" role="status">${SHOWING[who]}</p>`;
-  $$('#wardrobe-for .chip').forEach(c => c.addEventListener('click', () => {
-    store.set(KEYS.wardrobeFor, c.dataset.for);
+  $$('#wardrobe-for .who-btn').forEach(c => c.addEventListener('click', () => {
+    setWho(c.dataset.for);
     track('wardrobe-for', { for: c.dataset.for });
-    renderWardrobe();
   }));
 
   $('#season-chips').innerHTML = Object.keys(CAPSULE).map(s =>
