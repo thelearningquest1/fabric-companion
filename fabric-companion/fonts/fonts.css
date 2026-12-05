@@ -1,0 +1,23 @@
+/* Fonts stored with the app so they work offline.
+   Cormorant Garamond and Inter, both free under the SIL Open Font License. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(cormorant-garamond.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(cormorant-garamond-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(inter.woff2) format('woff2');
+}
