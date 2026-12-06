@@ -22,7 +22,7 @@ const MATERIAL_GUIDES = {
     ],
     weight_note: 'Heavier jersey usually lasts longer and is less see-through. Some listings give the weight in gsm (grams per square metre): roughly 180gsm and above is a heavier tee. For polos, a firm, flat collar and neat placket are good signs.',
     avoid: [
-      '<strong>High polyester content</strong>: dries fast and holds shape, but breathes less and can hold on to odour.',
+      '<strong>High polyester content</strong>: dries fast and holds shape, but absorbs little moisture.',
       '<strong>Viscose as the main fibre</strong>: drapes well but can shrink or lose shape if washed warm.',
       '<strong>Very thin, see-through jersey</strong>: tends to twist and lose shape sooner.'
     ]
@@ -64,15 +64,15 @@ const MATERIAL_GUIDES = {
     name: 'Blazers, suits & waistcoats',
     sub: 'Structure matters as much as fibre',
     ideal: [
-      '<strong>Wool or wool-rich blends</strong>: the classic suiting fibre; drapes, breathes and recovers from creasing.',
+      '<strong>Wool or wool-rich blends</strong>: the classic suiting fibre; drapes, absorbs moisture and recovers from creasing.',
       '<strong>Wool + a little elastane</strong>: for a closer, more flexible fit.',
       '<strong>Wool–polyester blends</strong>: more crease resistant and lower cost.',
       '<strong>Linen or cotton</strong>: lighter, more casual summer tailoring.',
-      '<strong>Linings in cupro or viscose</strong>: breathe better than polyester linings; polyester linings are hard-wearing and slippery.'
+      '<strong>Linings in cupro or viscose</strong>: absorb more moisture than polyester linings; polyester linings are hard-wearing and slippery.'
     ],
     weight_note: 'Look inside if you can. Better jackets often have a "canvas" or "half-canvas" front (pinch near the lapel: you can feel a separate layer) rather than only glued ("fused") stiffening, which can bubble over time. Even, secure stitching at the shoulders and buttons is a good sign.',
     avoid: [
-      '<strong>Mostly polyester</strong>: hard-wearing and easy care, but less breathable and can look shiny.',
+      '<strong>Mostly polyester</strong>: hard-wearing and easy care, but absorbs little moisture and can look shiny.',
       '<strong>Viscose-rich suiting</strong>: soft drape, but creases and can lose shape.',
       '<strong>Puckered seams or bubbling fronts</strong>: signs of weaker construction, whatever the fibre.'
     ]
@@ -81,7 +81,7 @@ const MATERIAL_GUIDES = {
     name: 'Coats',
     sub: 'Pieces to keep for years',
     ideal: [
-      '<strong>Wool-rich coats</strong> (around 70% wool or more): warm, breathable and drape well. Polyamide is often added for strength.',
+      '<strong>Wool-rich coats</strong> (around 70% wool or more): drape well; warmth depends on the weight of the cloth. Polyamide is often added for strength.',
       '<strong>Wool with cashmere or alpaca</strong>: softer and warm, usually at a higher price.',
       '<strong>Cotton gabardine or cotton–polyester</strong>: for trench and rain coats; polyester adds crease resistance and quick drying.',
       '<strong>Polyester or polyamide shells</strong>: for rain jackets, where windproofing and water resistance matter more than breathability.'
@@ -112,7 +112,7 @@ const MATERIAL_GUIDES = {
     name: 'Jumpers & knitwear',
     sub: 'Including knitted tops and dresses',
     ideal: [
-      '<strong>Merino or lambswool</strong>: warm, breathable and resilient.',
+      '<strong>Merino or lambswool</strong>: absorbent and resilient.',
       '<strong>Cashmere</strong>: very soft and warm; tends to pill, especially at first. Denser knits generally wear better.',
       '<strong>Wool + a little polyamide</strong>: the polyamide adds strength, often used in knits that get more wear.',
       '<strong>Cotton</strong>: for spring and summer knits; less warm and can stretch when wet.',
@@ -129,15 +129,15 @@ const MATERIAL_GUIDES = {
     name: 'Shirts & blouses',
     sub: 'Crisp or drapey',
     ideal: [
-      '<strong>100% cotton</strong>: poplin, oxford or twill. Crisp, breathable and easy to iron.',
+      '<strong>100% cotton</strong>: poplin, oxford or twill. Crisp, absorbent and easy to iron.',
       '<strong>Cotton + 2–3% elastane</strong>: for fitted shirts.',
       '<strong>Silk</strong>: for blouses; beautiful drape but needs gentle care.',
       '<strong>Lyocell or modal</strong>: soft drape, often easier to care for than silk.',
-      '<strong>Cotton–polyester</strong>: crease resistant and quick drying; less breathable.'
+      '<strong>Cotton–polyester</strong>: crease resistant and quick drying; absorbs less moisture.'
     ],
     weight_note: 'For a white shirt that isn\'t see-through, look for poplin or twill rather than voile. "Two-ply" cotton is denser and generally wears longer.',
     avoid: [
-      '<strong>Mostly polyester</strong>: easy care, but sweat shows more and it breathes less.',
+      '<strong>Mostly polyester</strong>: easy care, but sweat shows more and it absorbs less moisture.',
       '<strong>All-viscose shirts</strong>: soft drape, but crease easily and can shrink if washed warm.',
       '<strong>Puckered collars and cuffs</strong>: a sign of weaker construction.'
     ]
@@ -151,7 +151,7 @@ const MATERIAL_GUIDES = {
       '<strong>Lyocell, modal or viscose</strong>: soft drape; viscose needs gentler care.',
       '<strong>Wool crepe or wool blends</strong>: for tailored work dresses and skirts.',
       '<strong>Silk</strong>: for slip dresses and evening wear.',
-      '<strong>Polyester</strong>: holds pleats and prints well and resists creasing; less breathable.'
+      '<strong>Polyester</strong>: holds pleats and prints well and resists creasing; absorbs less moisture.'
     ],
     weight_note: 'Heavier fabrics with some body usually hang better and are less see-through. A lining (often cupro, viscose or polyester) helps a dress or skirt sit well.',
     avoid: [
@@ -165,7 +165,7 @@ const MATERIAL_GUIDES = {
     sub: 'Stretch, sweat and recovery',
     ideal: [
       '<strong>Polyester or polyamide + elastane</strong>: the usual mix; quick-drying and stretchy.',
-      '<strong>Merino</strong>: for base layers; resists odour and stays warm when damp.',
+      '<strong>Merino</strong>: for base layers; absorbs more moisture than other common fibres before it feels wet.',
       '<strong>Cotton + elastane</strong>: comfortable for yoga and lounging; holds sweat and dries slowly.'
     ],
     weight_note: 'For leggings, do a squat test in the changing room or at home: thin fabric can turn see-through when stretched. Flat seams help prevent rubbing.',
@@ -180,7 +180,7 @@ const MATERIAL_GUIDES = {
     sub: 'Built for water',
     ideal: [
       '<strong>Polyamide + elastane</strong> (often 10–25% elastane): soft and very stretchy; the most common mix.',
-      '<strong>Polyester + elastane</strong>: generally holds up better to chlorine than polyamide.',
+      '<strong>Polyester + elastane</strong>: often sold as chlorine-resistant; look for that claim on the label.',
       '<strong>Fabrics sold as "chlorine resistant"</strong>: worth it for regular pool swimming.'
     ],
     weight_note: 'Chlorine, sun cream, salt and heat all wear out elastane. Rinsing in cool fresh water after swimming and drying in the shade helps it last. A lined front helps prevent see-through when wet.',
@@ -241,7 +241,7 @@ const CAPSULE = {
           { name: 'White or pale blue cotton shirt', essential: true, desc: 'Worn open as a layer or buttoned under a jacket.', spec: '100% cotton poplin or oxford. Two-ply if possible.' },
           { name: 'Polo shirt', essential: false, desc: 'Smarter than a tee, easier than a shirt.', spec: 'Cotton piqué, or cotton with some polyester for easier care.' },
           { name: 'Striped long-sleeve top', essential: false, desc: 'Heavy enough to wear on its own.', spec: '100% cotton, mid-weight jersey.' },
-          { name: 'Blouse', essential: false, for: 'women', desc: 'A soft, drapey top for work or evenings.', spec: 'Silk, viscose, lyocell or a cotton voile. Polyester is easier to care for but breathes less.' },
+          { name: 'Blouse', essential: false, for: 'women', desc: 'A soft, drapey top for work or evenings.', spec: 'Silk, viscose, lyocell or a cotton voile. Polyester is easier to care for but absorbs less moisture.' },
           { name: 'Silk or lyocell camisole', essential: false, for: 'women', desc: 'Under jackets and knits, or alone with trousers.', spec: '100% silk, or lyocell for easier care.' }
         ]
       },
@@ -256,7 +256,7 @@ const CAPSULE = {
       {
         name: 'Tailoring',
         items: [
-          { name: 'Navy or dark blazer', essential: true, desc: 'Single-breasted. Lifts jeans, chinos or tailored trousers.', spec: 'Wool or a wool-rich blend. A cupro or viscose lining breathes better than polyester. Half-canvas construction if possible.' },
+          { name: 'Navy or dark blazer', essential: true, desc: 'Single-breasted. Lifts jeans, chinos or tailored trousers.', spec: 'Wool or a wool-rich blend. A cupro or viscose lining absorbs more moisture than polyester. Half-canvas construction if possible.' },
           { name: 'Suit', essential: false, desc: 'For interviews, weddings and formal work. The jacket can double as a blazer.', spec: 'Wool or wool-rich blend; a mid-weight wool works across most seasons.' },
           { name: 'Tie', essential: false, for: 'men', desc: 'One plain or subtly patterned tie for interviews and formal events.', spec: 'Silk or wool, with an interlining that lets it spring back after knotting.' }
         ]
@@ -270,8 +270,8 @@ const CAPSULE = {
       {
         name: 'Underwear & basics',
         items: [
-          { name: 'Boxers or briefs', essential: true, for: 'men', desc: 'Comfortable, breathable basics you replace regularly.', spec: 'Mostly cotton, or modal/lyocell with a little elastane for softness and stretch. A soft, covered waistband lasts longer.' },
-          { name: 'Knickers or briefs', essential: true, for: 'women', desc: 'Comfortable, breathable basics you replace regularly.', spec: 'A cotton gusset is usual; the rest cotton, or modal/lyocell with a little elastane.' },
+          { name: 'Boxers or briefs', essential: true, for: 'men', desc: 'Comfortable, absorbent basics you replace regularly.', spec: 'Mostly cotton, or modal/lyocell with a little elastane for softness and stretch. A soft, covered waistband lasts longer.' },
+          { name: 'Knickers or briefs', essential: true, for: 'women', desc: 'Comfortable, absorbent basics you replace regularly.', spec: 'A cotton gusset is usual; the rest cotton, or modal/lyocell with a little elastane.' },
           { name: 'Vest or undershirt', essential: false, for: 'men', desc: 'Worn under shirts to absorb sweat and keep shirts cleaner.', spec: 'Cotton or merino. Fine cotton rib is common.' },
           { name: 'Everyday socks', essential: true, desc: 'A small set in one or two colours, so they pair easily.', spec: 'Cotton or wool with some polyamide for strength, plus a little elastane.' },
           { name: 'Everyday bra', essential: false, for: 'women', desc: 'A smooth one that works under t-shirts.', spec: 'Polyamide or polyester with elastane for support, or cotton for softness.' }
@@ -356,7 +356,7 @@ const CAPSULE = {
         name: 'Swimwear',
         items: [
           { name: 'Swim shorts', essential: false, for: 'men', desc: 'Quick-drying shorts for the pool, beach or holiday.', spec: 'Usually 100% polyester or polyamide, sometimes with a little elastane. A mesh lining and a drawstring waist are common.' },
-          { name: 'Swimsuit or bikini', essential: false, for: 'women', desc: 'For swimming and holidays.', spec: 'Polyamide or polyester with elastane (often 10–25%). Polyester holds up better to chlorine. A lined front helps stop it turning see-through when wet.' }
+          { name: 'Swimsuit or bikini', essential: false, for: 'women', desc: 'For swimming and holidays.', spec: 'Polyamide or polyester with elastane (often 10–25%). Polyester-rich fabrics are often sold as chlorine-resistant. A lined front helps stop it turning see-through when wet.' }
         ]
       },
       {
@@ -417,7 +417,7 @@ const CAPSULE = {
       {
         name: 'Outerwear',
         items: [
-          { name: 'Wool overcoat', essential: true, desc: 'Mid-thigh to knee length or longer. Navy, charcoal, camel or black.', spec: 'Around 70% wool or more; 100% wool or wool–cashmere is warmest. A heavy, dense cloth is a good sign. A cupro or viscose lining breathes better than polyester.' },
+          { name: 'Wool overcoat', essential: true, desc: 'Mid-thigh to knee length or longer. Navy, charcoal, camel or black.', spec: 'Around 70% wool or more; 100% wool or wool–cashmere is warmest. A heavy, dense cloth is a good sign. A cupro or viscose lining absorbs more moisture than polyester.' },
           { name: 'Puffer or padded jacket', essential: false, desc: 'For very cold or wet days and weekends.', spec: 'Down for warmth for its weight, or synthetic filling for damp weather and easy washing. Check the filling, fill power and fill weight.' },
           { name: 'Gilet', essential: false, desc: 'Extra warmth under a coat or over a knit.', spec: 'Down or synthetic filling in a polyamide or polyester shell.' }
         ]
@@ -527,7 +527,7 @@ const CARE_GUIDE = [
   {
     fibre: 'Wool & Merino',
     icon: '🐏',
-    summary: 'The fibre that needs the least washing. Wool tends to hold on to odours less than many fibres, so airing between wears is often enough.',
+    summary: 'The fibre that needs the least washing. Many people find airing between wears is often enough.',
     wash: [
       'Wash only when actually dirty — every 5–10 wears at most.',
       'Hand-wash in cool water with a wool detergent OR use the wool cycle (max 30°C, slow spin).',

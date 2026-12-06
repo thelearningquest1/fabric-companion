@@ -215,11 +215,21 @@ textarea.text-input { resize: vertical; line-height: 1.4; }
 .fam { grid-column: 1 / -1; font-size: 0.75rem; color: var(--ink-faint); }
 .fx-role { grid-column: 1 / -1; font-size: 0.9rem; color: var(--ink-soft); }
 
-.ratings { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; margin: 0.6rem 0; }
-.ratings div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule-strong); padding: 0.2rem 0; font-size: 0.9rem; }
-.ratings dt { color: var(--ink-soft); }
-.ratings dd { margin: 0; font-weight: 600; }
-@media (max-width: 400px) { .ratings { grid-template-columns: 1fr; } }
+/* The full assessment name, under the scale */
+.v-label { font-weight: 700; font-size: 1rem; margin: 0.45rem 0 0.1rem; color: var(--unclear); }
+.v-well .v-label { color: var(--well); }
+.v-tradeoffs .v-label { color: var(--trade); }
+.v-poor .v-label { color: var(--poor); }
+/* Evidence level badges and source lists */
+.ev-level { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.05rem 0.45rem; border-radius: 4px;
+  border: 1px solid var(--rule-strong); color: var(--ink-soft); white-space: nowrap; vertical-align: 1px; }
+.ev-established { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ev-context, .ev-industry { background: var(--beige); border-color: var(--beige); }
+.ev-research { border-style: dashed; }
+.src-list li { font-size: 0.88rem; margin-bottom: 0.35rem; }
+.src-type { color: var(--ink-faint); }
+.src-refs { font-size: 0.8rem; color: var(--ink-faint); }
+.props li { margin-bottom: 0.45rem; }
 .plain { padding-left: 1.1rem; margin: 0.3rem 0 0.8rem; }
 .plain li { margin-bottom: 0.3rem; }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Check a garment's fabric before you buy it. Buy less. Choose well. Make it last.">
+<meta name="description" content="Know what you're buying. Understand clothing labels, recognise quality and make more informed buying decisions.">
 <meta name="theme-color" content="#f7f3ec">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
 <!-- ============ CHECK ============ -->
 <section class="view" id="v-check" aria-labelledby="check-title">
   <h1 class="view-title" id="check-title">Fabric Check</h1>
-  <p class="view-lede">Enter the composition from the label or product page. Get a quick answer before you buy.</p>
+  <p class="view-lede"><strong>Know what you're buying.</strong> Understand clothing labels, recognise quality and make more informed buying decisions. Enter the composition from the label or product page.</p>
 
   <form class="check-tool" id="check-form" novalidate>
     <fieldset class="seg">
@@ -60,7 +60,7 @@
     <textarea id="composition-input" class="text-input" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 75% wool, 25% polyamide"></textarea>
     <p class="hint" id="label-hint">Include the lining if it's listed, e.g. "Shell: 80% wool, 20% polyamide. Lining: 100% viscose".</p>
 
-    <button type="submit" id="check-btn" class="primary-btn">Check fabric</button>
+    <button type="submit" id="check-btn" class="primary-btn">Check the label</button>
     <div class="examples">
       <span class="examples-label">Or try an example</span>
       <div class="example-chips">
@@ -84,11 +84,13 @@
     <button type="button" class="chip" data-sub="lib-fibres" aria-pressed="true">Fibres</button>
     <button type="button" class="chip" data-sub="lib-care" aria-pressed="false">Care</button>
     <button type="button" class="chip" data-sub="lib-symbols" aria-pressed="false">Care symbols</button>
+    <button type="button" class="chip" data-sub="lib-about" aria-pressed="false">How we assess</button>
     <button type="button" class="chip" data-sub="lib-privacy" aria-pressed="false">Privacy</button>
   </div>
   <div class="sub" id="lib-fibres"></div>
   <div class="sub" id="lib-care" hidden></div>
   <div class="sub" id="lib-symbols" hidden></div>
+  <div class="sub" id="lib-about" hidden></div>
   <div class="sub" id="lib-privacy" hidden></div>
 </section>
 
@@ -102,11 +104,11 @@
   <button type="button" id="reset-checklist" class="ghost-btn">Clear all ticks</button>
 </section>
 
-<!-- ============ SHOP ============ -->
+<!-- ============ BUYING GUIDE (id "shop" kept for old links) ============ -->
 <section class="view" id="v-shop" aria-labelledby="shop-title" hidden>
-  <h1 class="view-title" id="shop-title">Shop</h1>
+  <h1 class="view-title" id="shop-title">Buying Guide</h1>
   <p class="view-lede">How to judge a garment before you buy it, in a shop or online.</p>
-  <div class="chips" role="group" aria-label="Shopping topics">
+  <div class="chips" role="group" aria-label="Buying guide topics">
     <button type="button" class="chip" data-sub="shop-guides" aria-pressed="true">By garment</button>
     <button type="button" class="chip" data-sub="shop-online" aria-pressed="false">Buying online</button>
     <button type="button" class="chip" data-sub="shop-tests" aria-pressed="false">Hands-on checks</button>
@@ -136,7 +138,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Guidance only. A fabric label can't show how well a garment is made, which chemicals were used or how ethically it was produced.</p>
+  <p>Guidance only, based on the fibre label. A label can't show how well a garment is made, which chemicals were used or how ethically it was produced. <a href="#library" data-open-sub="lib-about">How we assess</a>.</p>
   <p><a href="#library" data-open-sub="lib-privacy">Privacy</a><span id="feedback-link-wrap" hidden> · <a id="feedback-link" href="#" target="_blank" rel="noopener">Send feedback</a></span> · Version <span id="app-version">3.0</span></p>
 </footer>
 
@@ -144,12 +146,13 @@
   <a href="#check" class="nav-item" data-view="check"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Check</span></a>
   <a href="#library" class="nav-item" data-view="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/></svg><span>Library</span></a>
   <a href="#wardrobe" class="nav-item" data-view="wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8 1.8c-.8 0-1.8.6-1.8 1.6"/><path d="M12 10l8.5 6.5a1 1 0 0 1-.6 1.8H4.1a1 1 0 0 1-.6-1.8z"/></svg><span>Wardrobe</span></a>
-  <a href="#shop" class="nav-item" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a>
+  <a href="#shop" class="nav-item" data-view="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Guide</span></a>
   <a href="#saved" class="nav-item" data-view="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved</span></a>
 </nav>
 
 <script src="config.js"></script>
 <script src="fibres.js"></script>
+<script src="knowledge.js"></script>
 <script src="rules.js"></script>
 <script src="guides.js"></script>
 <script src="app.js"></script>

@@ -561,7 +561,7 @@ const LIBRARY_GUIDES = [
         cant: [
           'These are general signs, not guarantees. A well-made garment in a delicate fabric still needs gentle care.'
         ],
-        tip: 'Shop → Hands-on checks has quick tests you can do in seconds in a shop or at home.'
+        tip: 'Buying Guide → Hands-on checks has quick tests you can do in seconds in a shop or at home.'
       }
     ]
   },

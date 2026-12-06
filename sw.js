@@ -8,7 +8,7 @@
 // If you add a NEW file to the app, add it to APP_FILES below and
 // bump the version number (v4 -> v5) so it gets saved for offline.
 // ============================================
-const VERSION = 'fabric-companion-v15';
+const VERSION = 'fabric-companion-v16';
 
 // The app's own files, saved on first visit.
 const APP_FILES = [
@@ -17,6 +17,7 @@ const APP_FILES = [
   './styles.css',
   './config.js',
   './fibres.js',
+  './knowledge.js',
   './rules.js',
   './guides.js',
   './app.js',

@@ -12,5 +12,5 @@ const CONFIG = {
   umamiWebsiteId: '',
   umamiScript: 'https://cloud.umami.is/script.js',
   feedbackUrl: '',
-  version: '3.10'
+  version: '4.0'
 };

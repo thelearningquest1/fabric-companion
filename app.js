@@ -96,7 +96,7 @@ function showView(name, opts = {}) {
 
 window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 
-// Sub-topic chips inside Library and Shop
+// Sub-topic chips inside Library and Buying Guide
 function showSub(id) {
   const target = document.getElementById(id);
   if (!target) return;
@@ -105,7 +105,11 @@ function showSub(id) {
   $$('.chip[data-sub]', view).forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sub === id)));
 }
 $$('.chip[data-sub]').forEach(c => c.addEventListener('click', () => showSub(c.dataset.sub)));
-$$('[data-open-sub]').forEach(a => a.addEventListener('click', () => setTimeout(() => showSub(a.dataset.openSub), 0)));
+// Links that open a Library or Buying Guide topic (also ones added later).
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-open-sub]');
+  if (a) setTimeout(() => showSub(a.dataset.openSub), 0);
+});
 
 // ============================================
 // FABRIC CHECK — reading the label
@@ -169,28 +173,87 @@ function cleanName(s) {
   return s.replace(/\b(and|with|&|of which)\s*$/i, '').replace(/^\s*(and|&)\b/i, '').replace(/[\s,;:.()\-]+$/g, '').replace(/^[\s,;:.()\-]+/g, '').trim();
 }
 
+// Every known fibre name in a piece of text, longest names first
+// ("cotton polyester" -> cotton, polyester).
+function fibresIn(text) {
+  const words = text.toLowerCase().replace(/[^a-zà-ÿ\s'’-]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const found = [];
+  for (let i = 0; i < words.length;) {
+    let hit = null;
+    for (let len = Math.min(4, words.length - i); len >= 1 && !hit; len--) {
+      const cand = words.slice(i, i + len).join(' ');
+      if (FIBRE_ALIASES[cand] && (cand.length > 2 || len > 1)) hit = { alias: cand, key: FIBRE_ALIASES[cand], len };
+    }
+    if (hit) { found.push(hit); i += hit.len; } else i++;
+  }
+  return found;
+}
+
 // Reads the fibres from one part, e.g. "80% wool, 20% polyamide" or "Cotton 100%".
+// Also notes fibre names that have no percentage, and percentages with no
+// fibre name, so the result can say exactly what is missing.
 function parseFibres(text) {
   const t = text.replace(/[™®©*]/g, ' ').replace(/(\d),(\d)/g, '$1.$2');
+  // Labels put the number first ("80% wool") or last ("Wool 80%"). Read it
+  // both ways and keep the reading that finds more known fibres.
+  const read = numberFirst => {
+    const re = numberFirst
+      ? /(\d+(?:\.\d+)?)\s*%?\s*([a-zà-ÿ][a-zà-ÿ\s'’-]*)/gi
+      : /([a-zà-ÿ][a-zà-ÿ\s'’-]*?)\s*(\d+(?:\.\d+)?)\s*%/gi;
+    const out = [];
+    let leftover = t, m;
+    while ((m = re.exec(t)) !== null) {
+      const pct = parseFloat(numberFirst ? m[1] : m[2]);
+      const raw = cleanName(numberFirst ? m[2] : m[1]);
+      if (!raw || isNaN(pct)) continue;
+      leftover = leftover.replace(m[0], ' ');
+      const found = lookupFibre(raw);
+      out.push({ raw, pct, key: found ? found.key : null, alias: found ? found.alias : null });
+    }
+    return { out, leftover, known: out.filter(f => f.key).length };
+  };
+  const a = read(true), b = read(false);
   const startsWithNumber = /^[\s,;:.()\-]*\d/.test(t);
-  const re = startsWithNumber
-    ? /(\d+(?:\.\d+)?)\s*%?\s*([a-zà-ÿ][a-zà-ÿ\s'’-]*)/gi
-    : /([a-zà-ÿ][a-zà-ÿ\s'’-]*?)\s*(\d+(?:\.\d+)?)\s*%/gi;
-  const out = [];
-  let m;
-  while ((m = re.exec(t)) !== null) {
-    const pct = parseFloat(startsWithNumber ? m[1] : m[2]);
-    const raw = cleanName(startsWithNumber ? m[2] : m[1]);
-    if (!raw || isNaN(pct)) continue;
-    const found = lookupFibre(raw);
-    out.push({ raw, pct, key: found ? found.key : null, alias: found ? found.alias : null });
-  }
-  return out;
+  const pick = a.known !== b.known ? (a.known > b.known ? a : b)
+    : a.out.length !== b.out.length ? (a.out.length > b.out.length ? a : b)
+    : (startsWithNumber ? a : b);
+  const { out, leftover } = pick;
+  // Numbers left over have no fibre name ("30%").
+  const numberOnly = (leftover.match(/\d+(?:\.\d+)?\s*%/g) || []).map(s => s.replace(/\s/g, ''));
+  // Fibre names left over have no percentage ("80% wool, polyamide").
+  // Names already listed are ignored: labels often repeat a fibre in
+  // other languages ("100% cotton / coton / algodón").
+  const missingPct = [];
+  fibresIn(leftover).forEach(f => {
+    if (!out.some(o => o.key === f.key) && !missingPct.includes(f.alias)) missingPct.push(f.alias);
+  });
+  return { fibres: out, numberOnly, missingPct };
+}
+
+// The same fibre listed twice in one part is combined, and noted.
+function mergeDuplicates(fibres) {
+  const merged = [], dupes = [];
+  fibres.forEach(f => {
+    const same = merged.find(g => (f.key ? g.key === f.key : !g.key && g.raw === f.raw));
+    if (same) { same.pct = Math.round((same.pct + f.pct) * 10) / 10; if (!dupes.includes(same.raw)) dupes.push(same.raw); }
+    else merged.push({ ...f });
+  });
+  return { merged, dupes };
 }
 
 // Splits a whole label into parts (main fabric, lining, filling...).
+// Returns the list of parts; problems found while reading are attached
+// to the list as `issues` so the assessment can explain them.
 function parseLabel(input) {
-  let text = input.toLowerCase().replace(/\s+/g, ' ').replace(/[–—]/g, '-').trim();
+  let text = input.toLowerCase().replace(/\s+/g, ' ').replace(/[–—−]/g, '-').trim();
+  const issues = { negative: [], numberOnly: [], missingPct: [] };
+  const negRe = /(^|[\s,;:(])-(\d+(?:[.,]\d+)?)\s*%/g;
+  let nm;
+  while ((nm = negRe.exec(text)) !== null) {
+    // "Shell -80% wool" is a separator after a part name, not a minus.
+    if (/(shell|outer|main|body|lining|fabric|filling|fill|trim|backing|coating|padding)\s*$/.test(text.slice(0, nm.index + nm[1].length))) continue;
+    issues.negative.push('-' + nm[2] + '%');
+  }
   // "50/50 cotton polyester" or "65/35 polyester/cotton" -> "50% cotton, 50% polyester"
   text = text.replace(/\b(\d{1,3})\s*\/\s*(\d{1,3})\s*%?\s+([a-zà-ÿ]+)\s*[\/,&+-]?\s*(?:and\s+)?([a-zà-ÿ]+)/g,
     (all, a, b, f1, f2) => (+a + +b === 100 ? `${a}% ${f1}, ${b}% ${f2}` : all));
@@ -202,32 +265,43 @@ function parseLabel(input) {
   if (heads.length === 0) segments.push({ word: '', body: text });
   else {
     const before = text.slice(0, heads[0].index);
-    if (/\d/.test(before)) segments.push({ word: '', body: before });
+    if (/\d|[a-z]{3}/.test(before)) segments.push({ word: '', body: before });
     heads.forEach((h, i) => segments.push({ word: h.word, body: text.slice(h.end, i + 1 < heads.length ? heads[i + 1].index : undefined) }));
   }
-  const parts = segments.map(s => {
+  const parts = [];
+  segments.forEach(s => {
     const info = s.word ? partKind(s.word) : { kind: 'main', label: 'Main fabric' };
-    const fibres = parseFibres(s.body);
-    const total = Math.round(fibres.reduce((a, f) => a + f.pct, 0) * 10) / 10;
-    return { ...info, fibres, total };
-  }).filter(p => p.fibres.length > 0);
+    const read = parseFibres(s.body);
+    read.numberOnly.forEach(n => issues.numberOnly.push(n));
+    read.missingPct.forEach(n => issues.missingPct.push(n));
+    if (!read.fibres.length) return;
+    const { merged, dupes } = mergeDuplicates(read.fibres);
+    const total = Math.round(merged.reduce((a, f) => a + f.pct, 0) * 10) / 10;
+    parts.push({ ...info, fibres: merged, dupes, total });
+  });
   // Just a fibre name with no percentage ("cashmere"): read it as 100%.
-  if (!parts.length) {
+  if (!parts.length && !issues.numberOnly.length) {
     const only = lookupFibre(text);
     if (only && text.replace(/[^a-zà-ÿ]/g, '').length <= only.alias.replace(/[^a-zà-ÿ]/g, '').length + 4) {
-      parts.push({ kind: 'main', label: 'Main fabric', total: 100, assumed: true,
+      parts.push({ kind: 'main', label: 'Main fabric', total: 100, assumed: true, dupes: [],
         fibres: [{ raw: only.alias, pct: 100, key: only.key, alias: only.alias }] });
+      issues.missingPct = [];
     }
   }
   // Two parts both called "main" (e.g. "Fabric 1", "Fabric 2"): label them in order.
   let n = 0;
   parts.forEach(p => { if (p.kind === 'main' && parts.filter(q => q.kind === 'main').length > 1) p.label = `Fabric ${++n}`; });
+  parts.issues = issues;
   return parts;
 }
 
 // ============================================
 // FABRIC CHECK — assessing the main fabric
 // ============================================
+
+// Labels may be up to 3% out from a lab test (Regulation 1007/2011,
+// Article 20), so a part totalling 97-103% is accepted.
+const TOTAL_TOLERANCE = 3;
 
 function amountsFor(fibres) {
   const a = { plant: 0, animal: 0, regen: 0, synthetic: 0, stretch: 0, other: 0, unknown: 0 };
@@ -281,20 +355,6 @@ function fillIn(text, ctx) {
   return String(text).replace(/\{(natural|plant|animal|regen|synthetic|stretch)\}/g, (_, k) => Math.round(ctx.amounts[k]));
 }
 
-function ratingWord(v) { return v >= 3.25 ? 'High' : v >= 2.25 ? 'Moderate' : 'Low'; }
-
-const RATING_LABELS = { breathability: 'Breathability', durability: 'Durability', pilling: 'Pilling resistance', wrinkle: 'Crease resistance', care: 'Ease of care' };
-
-function expectations(fibres) {
-  const rated = fibres.filter(f => f.key && FIBRE_PROPS[f.key]);
-  const tot = rated.reduce((s, f) => s + f.pct, 0);
-  if (!tot) return null;
-  return Object.keys(RATING_LABELS).map(k => ({
-    label: RATING_LABELS[k],
-    word: ratingWord(rated.reduce((s, f) => s + FIBRE_PROPS[f.key][k] * f.pct, 0) / tot)
-  }));
-}
-
 // Leather and down need care that the fibre-based note would get wrong.
 function specialCare(ctx, globalRule) {
   if (globalRule && shareOf('leather', ctx) >= 50) return 'Leather usually needs specialist cleaning; keep it away from direct heat and condition it now and then. Always follow the care label.';
@@ -303,25 +363,23 @@ function specialCare(ctx, globalRule) {
   return null;
 }
 
+// The most delicate fibre (10% or more) usually decides how to wash it.
 function careNote(fibres) {
-  // The most delicate fibre (>= 10%) usually decides how to wash it.
-  const sig = fibres.filter(f => f.key && f.pct >= 10 && FIBRE_PROPS[f.key]);
-  if (!sig.length) return null;
-  const delicate = sig.reduce((a, b) => (FIBRE_PROPS[b.key].care < FIBRE_PROPS[a.key].care ? b : a));
-  const entry = FIBRE_ENCYCLOPEDIA.find(e => e.key === delicate.key)
-    || FIBRE_ENCYCLOPEDIA.find(e => (FIBRE_GROUPS.wool.includes(delicate.key) && e.key === 'merino_wool') || (FIBRE_GROUPS.any_polyester.includes(delicate.key) && e.key === 'polyester') || (FIBRE_GROUPS.nylon.includes(delicate.key) && e.key === 'polyamide'));
-  const name = FIBRES[delicate.key].name;
-  return entry ? `Care is usually set by the ${name.toLowerCase()}: ${entry.care} Always follow the care label.` : 'Follow the care label.';
+  const sig = fibres.filter(f => f.key && f.pct >= 10 && KNOWLEDGE_BY_KEY[f.key]);
+  if (!sig.length) return 'Follow the care label.';
+  const delicate = sig.reduce((a, b) => (KNOWLEDGE_BY_KEY[b.key].careSensitivity > KNOWLEDGE_BY_KEY[a.key].careSensitivity ? b : a));
+  const entry = KNOWLEDGE_BY_KEY[delicate.key];
+  return `Care is usually set by the ${FIBRES[delicate.key].name.toLowerCase()}: ${entry.care.charAt(0).toLowerCase() + entry.care.slice(1)} Always follow the care label.`;
 }
 
 function riskNotes(ctx) {
   const notes = [];
   const s = k => shareOf(k, ctx);
-  if (s('wool|luxury_wool') >= 30) notes.push('Wool can shrink and felt with heat and rubbing: wash cool and gently, and avoid the tumble dryer.');
+  if (s('wool|luxury_wool') >= 30) notes.push('Wool can felt and shrink permanently with heat, water and rubbing: wash cool and gently, and avoid the tumble dryer.');
   if (s('cotton') >= 50) notes.push('Cotton can shrink a little in hot washes or a hot dryer.');
-  if (s('viscose') >= 30) notes.push('Viscose can shrink or distort if washed warm; it is weaker while wet.');
-  if (s('acrylic') >= 10 || s('cashmere|angora') >= 30) notes.push('Some pilling is likely, especially where it rubs (underarms, sides, cuffs).');
-  if (ctx.amounts.stretch > 0) notes.push('Elastane slowly loses stretch over time, faster with heat.');
+  if (s('viscose') >= 30) notes.push('Viscose loses about half its strength while wet, so it can stretch or distort in the wash.');
+  if (s('acrylic') >= 10 || s('cashmere|angora') >= 30 || s('nylon|any_polyester') >= 30 && /knit|jumper/.test(ctx.analysis || '')) notes.push('Pilling is possible where it rubs (underarms, sides, cuffs). How tightly it is knitted or woven matters most.');
+  if (ctx.amounts.stretch > 0) notes.push('Elastane slowly loses stretch over time; heat is often said to speed this up.');
   return notes;
 }
 
@@ -338,39 +396,78 @@ function otherPartNotes(parts, main) {
     const a = amountsFor(p.fibres);
     let note = '';
     if (p.kind === 'lining') {
-      if (shareOf('any_polyester', { amounts: a, fibres: p.fibres }) >= 50) note = 'A polyester lining is smooth and hard-wearing but less breathable than viscose, cupro or silk linings.';
-      else if (a.regen >= 50) note = 'A regenerated lining (viscose, cupro, acetate) is smooth and breathes better than polyester, but is more delicate.';
-      else if (a.natural >= 50) note = 'A natural-fibre lining is breathable and comfortable.';
+      if (shareOf('any_polyester', { amounts: a, fibres: p.fibres }) >= 50) note = 'A polyester lining is smooth and hard-wearing but absorbs less moisture than viscose, cupro or silk linings.';
+      else if (a.regen >= 50) note = 'A regenerated lining (viscose, cupro, acetate) is smooth and absorbs more moisture than polyester, but is more delicate.';
+      else if (a.natural >= 50) note = 'A plant or animal-fibre lining absorbs moisture well.';
     } else if (p.kind === 'filling') {
-      if (shareOf('down', { amounts: a, fibres: p.fibres }) >= 50) note = 'Down is a very warm filling for its weight. Warmth depends on how much there is and its fill power, which a good listing will state.';
-      else if (a.synthetic >= 50) note = 'Synthetic filling stays warmer than down when damp and is easy to wash, but is usually heavier for the same warmth.';
+      if (shareOf('down', { amounts: a, fibres: p.fibres }) >= 50) note = 'Down is a very warm filling for its weight when dry. Warmth depends on how much there is and its fill power, which a good listing will state.';
+      else if (a.synthetic >= 50) note = 'Synthetic filling kept more of its warmth than down when wet in lab tests, and is easy to wash, but is usually heavier for the same warmth.';
     }
     return { part: p, note };
   });
+}
+
+// Sources behind a result: the rule's own, then those behind the main
+// fibres' knowledge entries. Each source appears once.
+function evidenceFor(rule, fibres) {
+  const ids = [...(rule.src || [])];
+  fibres.filter(f => f.key && f.pct >= 10 && KNOWLEDGE_BY_KEY[f.key]).forEach(f => {
+    KNOWLEDGE_BY_KEY[f.key].properties.forEach(p => (p.src || []).forEach(id => { if (!ids.includes(id)) ids.push(id); }));
+  });
+  return { level: rule.level || 'practical', ruleId: rule.id || '', sources: ids.filter(id => SOURCES[id]).slice(0, 6) };
+}
+
+// An answer that can't be given yet, with the reason in plain words.
+function notEnough(base, reason, title, problem, extra = {}) {
+  return { ...base, ...extra, verdict: 'unclear', reason, title, problem };
 }
 
 function assess(garment, parts) {
   const analysis = garment.analysis;
   const checks = GARMENT_CHECKS[garment.checks || analysis] || GARMENT_CHECKS.default;
   const base = { garment, parts, checks };
+  const issues = parts.issues || { negative: [], numberOnly: [], missingPct: [] };
+  const example = 'Try the format <strong>98% cotton, 2% elastane</strong>. On a garment the label is usually inside, at the neck or side seam.';
 
-  if (!parts.length) {
-    return { ...base, verdict: 'unclear', title: "We couldn't read that label",
-      problem: 'Try the format <strong>98% cotton, 2% elastane</strong>. On a garment the label is usually inside, at the neck or side seam.' };
+  if (issues.negative.length) {
+    return notEnough(base, 'negative', 'A percentage looks negative',
+      `We read <strong>${esc(issues.negative[0])}</strong>. Percentages on a label can't be negative, so check for a stray minus sign or dash.`);
   }
-  const main = parts.find(p => p.kind === 'main') || parts.find(p => p.kind !== 'lining' && p.kind !== 'filling') || parts[0];
-  if (main.total < 97 || main.total > 103) {
-    return { ...base, main, verdict: 'unclear', title: "The percentages don't add up",
-      problem: `The ${esc(main.label.toLowerCase())} adds up to ${main.total}%, not 100%. Check for a missed fibre or a typo. If the label lists a lining, start that part with "Lining:".` };
+  if (!parts.length) {
+    if (issues.numberOnly.length) return notEnough(base, 'noname', 'A fibre name is missing',
+      `We found <strong>${esc(issues.numberOnly.join(', '))}</strong> but no fibre name next to it. Add the fibre, e.g. <strong>30% polyamide</strong>.`);
+    if (issues.missingPct.length) return notEnough(base, 'nopct', 'The percentages are missing',
+      `We found <strong>${esc(issues.missingPct.join(', '))}</strong> but no percentages. Add the percentage for each fibre, as printed on the label.`);
+    return notEnough(base, 'unreadable', "We couldn't read that label", example);
+  }
+  if (issues.missingPct.length) {
+    return notEnough(base, 'nopct', 'A percentage is missing',
+      `<strong>${esc(issues.missingPct.join(', '))}</strong> ${issues.missingPct.length > 1 ? 'have' : 'has'} no percentage. Add the percentage for each fibre, as printed on the label.`);
+  }
+  if (issues.numberOnly.length) {
+    return notEnough(base, 'noname', 'A fibre name is missing',
+      `We found <strong>${esc(issues.numberOnly.join(', '))}</strong> without a fibre name next to it. Check the label for the missing fibre.`);
+  }
+  const main = parts.find(p => p.kind === 'main');
+  if (!main) {
+    const what = parts.map(p => p.label.toLowerCase()).filter((v, i, a) => a.indexOf(v) === i).join(' and ');
+    return notEnough(base, 'nomain', 'The main fabric is missing',
+      `We found only the ${esc(what)}. Add the main fabric (sometimes called outer, shell or body) as well, e.g. <strong>Shell: 100% polyamide. ${esc(parts[0].label)}: …</strong>`);
+  }
+  const off = parts.find(p => Math.abs(p.total - 100) > TOTAL_TOLERANCE);
+  if (off) {
+    const over = off.fibres.find(f => f.pct > 100);
+    return notEnough(base, 'total', "The percentages don't add up",
+      `The ${esc(off.label.toLowerCase())} adds up to ${off.total}%, not 100%.${over ? ` ${esc(over.raw)} is listed as ${over.pct}%.` : ''} Check for a missed fibre or a typo. Labels can be up to 3% out, so we accept 97–103%.${off === main && parts.length === 1 ? ' If the label lists a lining, start that part with "Lining:".' : ''}`, { main });
   }
   const amounts = amountsFor(main.fibres);
   const unknown = main.fibres.filter(f => !f.key);
   if (amounts.unknown >= 10) {
-    return { ...base, main, unknown, verdict: 'unclear', title: "We didn't recognise every fibre",
-      problem: 'Check the spelling, or tap a suggestion below.' };
+    return notEnough(base, 'unknown', "We didn't recognise every fibre",
+      'Check the spelling, or tap a suggestion below.', { main, unknown });
   }
   const fillPart = parts.find(p => p.kind === 'filling');
-  const ctx = { amounts, fibres: main.fibres,
+  const ctx = { amounts, fibres: main.fibres, analysis,
     fill: fillPart ? { amounts: amountsFor(fillPart.fibres), fibres: fillPart.fibres } : null };
   const rules = SUITABILITY_RULES[analysis] || SUITABILITY_RULES.default;
   const match = r => allHold(r.when, ctx) && (!r.any || r.any.some(g => allHold(g, ctx)));
@@ -382,12 +479,18 @@ function assess(garment, parts) {
     if (typeof r === 'object') text = allHold(r.when, ctx) ? r.text : r.otherwise;
     if (text) reasons.push(fillIn(text, ctx));
   });
+  // Things this check could not take into account for this label.
+  const limits = [];
+  if (main.assumed) limits.push('You entered a fibre name without a percentage, so we assumed it is 100% of the main fabric.');
+  if (unknown.length) limits.push(`Not recognised: ${unknown.map(u => `"${u.raw}" (${u.pct}%)`).join(', ')}. The assessment is based on the rest.`);
+  parts.forEach(p => (p.dupes || []).forEach(d => limits.push(`"${d}" was listed more than once in the ${p.label.toLowerCase()}, so we added the amounts together.`)));
   return {
-    ...base, main, unknown, ctx,
+    ...base, main, unknown, ctx, ruleId: rule.id,
     verdict: rule.verdict, title: fillIn(rule.title, ctx),
     plus: fillIn(rule.plus || '', ctx), watch: fillIn(rule.watch || '', ctx),
-    reasons, ratings: globalRule ? null : expectations(main.fibres), care: specialCare(ctx, globalRule) || careNote(main.fibres),
-    risks: riskNotes(ctx), env: envNotes(ctx), others: otherPartNotes(parts, main)
+    reasons, care: specialCare(ctx, globalRule) || careNote(main.fibres),
+    risks: riskNotes(ctx), env: envNotes(ctx), others: otherPartNotes(parts, main),
+    limits, evidence: evidenceFor(rule, main.fibres)
   };
 }
 
@@ -486,7 +589,7 @@ function runCheck() {
   result.composition = text.trim();
   lastResult = result;
   renderResult(result);
-  track('check', { garment: garment.analysis, result: result.verdict, mode: currentMode() });
+  track('check', { garment: garment.analysis, result: result.verdict, reason: result.reason || 'assessed', mode: currentMode() });
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -498,16 +601,24 @@ function fibreRow(f) {
     <span class="fam">${esc(FAMILIES[fib.family].label)}</span><span class="fx-role">${esc(fib.role)}${esc(note)}</span></li>`;
 }
 
-// Three-step scale: Think twice / Worth considering / Strong match.
+// Three-step scale: Limitations / With considerations / Promising.
 // Bars fill up to the step, and the matching word is marked, so the answer
 // doesn't rely on colour alone.
 function scaleHtml(verdict) {
   const v = VERDICTS[verdict];
   const steps = ['poor', 'tradeoffs', 'well'];
-  return `<div class="scale" role="img" aria-label="Fabric match: ${esc(v.label)}, ${v.step} of 3">
+  return `<div class="scale" role="img" aria-label="Assessment: ${esc(v.label)}, ${v.step} of 3">
     <div class="scale-bars">${steps.map((s, i) => `<span class="${i < v.step ? 'on' : ''}"></span>`).join('')}</div>
-    <div class="scale-words" aria-hidden="true">${steps.map(s => `<span class="${s === verdict ? 'here' : ''}">${esc(VERDICTS[s].label)}</span>`).join('')}</div>
+    <div class="scale-words" aria-hidden="true">${steps.map(s => `<span class="${s === verdict ? 'here' : ''}">${esc(VERDICTS[s].short)}</span>`).join('')}</div>
   </div>`;
+}
+
+function sourceLink(id) {
+  const s = SOURCES[id];
+  const who = `${s.author.replace(/\.$/, '')}${s.year ? ` (${s.year})` : ''}`;
+  return s.url
+    ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>. ${esc(who)}. <span class="src-type">${esc(s.type)}</span></li>`
+    : `<li>${esc(s.title)}. ${esc(who)}. <span class="src-type">${esc(s.type)}, no free link</span></li>`;
 }
 
 function renderResult(r) {
@@ -533,20 +644,23 @@ function renderResult(r) {
     return;
   }
 
-  const unknownNote = r.unknown && r.unknown.length
-    ? `<p class="small-note">Not recognised: ${r.unknown.map(u => `"${esc(u.raw)}" (${u.pct}%)`).join(', ')}. The answer is based on the rest.</p>` : '';
+  const lvl = EVIDENCE_LEVELS[r.evidence.level] || EVIDENCE_LEVELS.practical;
+  const works = [r.plus].concat(r.reasons);
+  const limitations = [r.watch].concat(r.risks);
+  const limits = r.limits.concat(r.checks.cant, LABEL_LIMITS);
 
   out.innerHTML = `
   <div class="answer v-${r.verdict}">
     ${scaleHtml(r.verdict)}
+    <p class="v-label">${esc(v.label)}</p>
     <p class="v-nudge">${esc(v.nudge)} <span class="v-for">(${esc(r.garment.label.toLowerCase())})</span></p>
     <h2 class="answer-title">${esc(r.title)}</h2>
     <ul class="quick">
-      <li><span class="q-k">Strength</span>${esc(r.plus)}</li>
-      <li><span class="q-k">Watch for</span>${esc(r.watch)}</li>
+      <li><span class="q-k">What works</span>${esc(r.plus)}</li>
+      <li><span class="q-k">Limitation</span>${esc(r.watch)}</li>
       <li><span class="q-k">${mode === 'online' ? 'Check online' : 'Check now'}</span>${esc(checks[0])}</li>
     </ul>
-    ${unknownNote}
+    ${r.limits.length ? `<p class="small-note">${r.limits.map(esc).join(' ')}</p>` : ''}
     <div class="answer-actions">
       <button type="button" class="primary-btn small" id="save-open">Save this find</button>
       <span class="helpful" id="helpful">Helpful? <button type="button" class="link-btn" data-help="yes">Yes</button> · <button type="button" class="link-btn" data-help="no">Not really</button></span>
@@ -554,30 +668,37 @@ function renderResult(r) {
     <div id="save-form-slot"></div>
 
     <details class="more">
-      <summary>More detail</summary>
+      <summary>Full assessment</summary>
 
-      <h3 class="layer"><span class="tag t-fact">Label fact</span> What the label tells us</h3>
+      <h3 class="layer"><span class="tag t-fact">Label fact</span> Breakdown</h3>
       <ul class="fx-list">${r.main.fibres.map(fibreRow).join('')}</ul>
       ${r.others.map(o => `<p class="part-h">${esc(o.part.label)}</p><ul class="fx-list">${o.part.fibres.map(fibreRow).join('')}</ul>${o.note ? `<p class="small-note">${esc(o.note)}</p>` : ''}`).join('')}
 
-      <h3 class="layer"><span class="tag t-exp">General expectation</span> What to expect</h3>
-      ${r.reasons.map(t => `<p>${esc(t)}</p>`).join('')}
-      ${r.ratings ? `<dl class="ratings">${r.ratings.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.word)}</dd></div>`).join('')}</dl>
-      <p class="small-note">Typical for these fibres. Weave, weight and finishing can change all of these.</p>` : ''}
-      ${r.risks.length ? `<ul class="plain">${r.risks.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      ${r.care ? `<p>${esc(r.care)}</p>` : ''}
+      <h3 class="layer"><span class="tag t-exp">General expectation</span> What works</h3>
+      <ul class="plain">${works.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 
-      <h3 class="layer"><span class="tag t-exp">General expectation</span> Environmental notes</h3>
-      <ul class="plain">${r.env.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <h3 class="layer"><span class="tag t-exp">General expectation</span> Limitations</h3>
+      <ul class="plain">${limitations.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 
-      <h3 class="layer"><span class="tag t-cant">Not on the label</span> What the label can't tell you</h3>
-      <ul class="plain">${r.checks.cant.concat(LABEL_LIMITS).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-
-      <h3 class="layer">${mode === 'online' ? 'What to check online' : 'What to check in the shop'}</h3>
+      <h3 class="layer">${mode === 'online' ? 'Checks before buying online' : 'Checks before buying'}</h3>
       <ol class="plain">${checks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <p class="small-note">${mode === 'online'
         ? 'When it arrives, do the hands-on checks at home before removing the tags. <a href="#shop" data-open-sub="shop-online">More on buying online</a>.'
         : '<a href="#shop" data-open-sub="shop-tests">How to do the hands-on checks</a>.'}</p>
+
+      <h3 class="layer">Care</h3>
+      <p>${esc(r.care)}</p>
+
+      <h3 class="layer"><span class="tag t-exp">General expectation</span> Environmental notes</h3>
+      <ul class="plain">${r.env.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+
+      <h3 class="layer"><span class="tag t-cant">Not on the label</span> Limits of this assessment</h3>
+      <ul class="plain">${limits.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+
+      <h3 class="layer">Evidence</h3>
+      <p><span class="ev-level ev-${esc(r.evidence.level)}">${esc(lvl.label)}</span> ${esc(lvl.about)}</p>
+      ${r.evidence.sources.length ? `<ul class="plain src-list">${r.evidence.sources.map(sourceLink).join('')}</ul>` : '<p class="small-note">No published source is cited for this rule yet. It is practical guidance.</p>'}
+      <p class="small-note">Rule ${esc(r.evidence.ruleId)} · Knowledge library ${esc(KNOWLEDGE_META.version)}, reviewed ${esc(KNOWLEDGE_META.reviewed)}. ${esc(KNOWLEDGE_META.status)} <a href="#library" data-open-sub="lib-about">How we assess</a>.</p>
     </details>
   </div>`;
 
@@ -591,7 +712,6 @@ function renderResult(r) {
       ? ` <a href="${esc(CONFIG.feedbackUrl)}" target="_blank" rel="noopener">Tell us more</a>` : '';
     $('#helpful', out).innerHTML = `Thanks for letting us know.${fb}`;
   }));
-  $$('[data-open-sub]', out).forEach(a => a.addEventListener('click', () => setTimeout(() => showSub(a.dataset.openSub), 0)));
 }
 
 // ============================================
@@ -832,24 +952,43 @@ $('#reset-checklist').addEventListener('click', () => {
 const listHtml = (items, cls = 'plain') => `<ul class="${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 
 function renderLibrary() {
-  // Fibres, grouped by family
-  const order = ['Natural · plant', 'Natural · animal', 'Regenerated', 'Synthetic', 'Stretch'];
-  $('#lib-fibres').innerHTML = `<p class="intro">Every fibre has strengths and trade-offs. Blends exist to combine them: a little polyamide makes wool last longer, a little elastane adds stretch.</p>` +
-    order.map(type => {
-      const entries = FIBRE_ENCYCLOPEDIA.filter(f => f.type === type);
+  // Fibres, grouped by family, from the knowledge library (knowledge.js)
+  const order = ['plant', 'animal', 'regenerated', 'synthetic', 'stretch', 'other'];
+  const evTag = p => `<span class="ev-level ev-${esc(p.level)}">${esc(EVIDENCE_LEVELS[p.level].label)}</span>`;
+  const srcRefs = p => (p.src || []).filter(id => SOURCES[id]).map(id => SOURCES[id].url
+    ? `<a href="${esc(SOURCES[id].url)}" target="_blank" rel="noopener">${esc(SOURCES[id].author.split(',')[0])}${SOURCES[id].year ? ` ${SOURCES[id].year}` : ''}</a>`
+    : `${esc(SOURCES[id].author.split(',')[0])} ${SOURCES[id].year}`).join('; ');
+  $('#lib-fibres').innerHTML = `<p class="intro">Every fibre has strengths and trade-offs. Each statement below shows how well supported it is, and its source where there is one. <a href="#library" data-open-sub="lib-about">How we assess</a>.</p>` +
+    order.map(fam => {
+      const entries = FIBRE_KNOWLEDGE.filter(k => FIBRES[k.keys[0]].family === fam);
       if (!entries.length) return '';
-      const famKey = Object.keys(FAMILIES).find(k => FAMILIES[k].label === type);
-      return `<h2 class="cat-title">${esc(type)}</h2>${famKey ? `<p class="small-note">${esc(FAMILIES[famKey].about)}</p>` : ''}` + entries.map(f => {
-        const props = FIBRE_PROPS[f.key];
-        const ratings = props ? `<dl class="ratings">${Object.keys(RATING_LABELS).map(k => `<div><dt>${RATING_LABELS[k]}</dt><dd>${ratingWord(props[k])}</dd></div>`).join('')}</dl>` : '';
-        return `<details class="card"><summary><span class="card-title">${esc(f.name)}</span></summary>
-          <p>${f.what}</p>${ratings}
-          <h3 class="mini">Strengths</h3>${listHtml(f.strengths, 'good-list')}
-          <h3 class="mini">Watch for</h3>${listHtml(f.watch, 'avoid-list')}
-          <h3 class="mini">Best for</h3><p>${f.best}</p>
-          <h3 class="mini">Care</h3><p>${f.care}</p></details>`;
-      }).join('');
-    }).join('') + `<p class="small-note">Ratings are general expectations for the fibre. Weave, yarn and weight change real-world results.</p>`;
+      return `<h2 class="cat-title">${esc(FAMILIES[fam].label)}</h2><p class="small-note">${esc(FAMILIES[fam].about)}</p>` + entries.map(k => `
+        <details class="card"><summary><span class="card-title">${esc(k.name)}</span></summary>
+          <p>${esc(k.summary)}</p>
+          <h3 class="mini">Properties</h3>
+          <ul class="plain props">${k.properties.map(p => `<li><strong>${esc(p.name)}.</strong> ${esc(p.text)} ${evTag(p)}${p.src && p.src.length ? ` <span class="src-refs">${srcRefs(p)}</span>` : ''}</li>`).join('')}</ul>
+          <h3 class="mini">Strengths</h3>${listHtml(k.pros.map(esc), 'good-list')}
+          <h3 class="mini">Trade-offs</h3>${listHtml(k.cons.map(esc), 'avoid-list')}
+          <h3 class="mini">Common uses</h3><p>${esc(k.uses.join(', '))}.</p>
+          ${k.blends.length ? `<h3 class="mini">In blends</h3>${listHtml(k.blends.map(esc))}` : ''}
+          ${k.limitations.length ? `<h3 class="mini">Good to know</h3>${listHtml(k.limitations.map(esc))}` : ''}
+          <h3 class="mini">Care</h3><p>${esc(k.care)}</p>
+          <p class="small-note">${esc(k.id)} · reviewed ${esc(k.reviewed)}</p></details>`).join('');
+    }).join('');
+
+  $('#lib-about').innerHTML = `
+    <h2 class="cat-title">How we assess a label</h2>
+    <p>The Fabric Check reads the fibre composition and compares it with how that garment is usually worn. It describes how well the fibres suit that use. It is not a quality score: a label can't show how well a garment is made.</p>
+    <h3 class="mini">The four answers</h3>
+    <ul class="plain">${['well', 'tradeoffs', 'poor', 'unclear'].map(k => `<li><strong>${esc(VERDICTS[k].label)}.</strong> ${esc(VERDICTS[k].nudge || 'The label is incomplete or we could not read it, so we do not guess.')}</li>`).join('')}</ul>
+    <h3 class="mini">How sure we are</h3>
+    <p>Every rule and every fibre statement carries one of these evidence levels:</p>
+    <ul class="plain">${Object.keys(EVIDENCE_LEVELS).map(k => `<li><span class="ev-level ev-${k}">${esc(EVIDENCE_LEVELS[k].label)}</span> ${esc(EVIDENCE_LEVELS[k].about)}</li>`).join('')}</ul>
+    <h3 class="mini">About the knowledge library</h3>
+    <p>${esc(KNOWLEDGE_META.status)} Version ${esc(KNOWLEDGE_META.version)}, last reviewed ${esc(KNOWLEDGE_META.reviewed)}. We do not favour natural or synthetic fibres: each is judged on how it suits the garment.</p>
+    <h3 class="mini">Sources</h3>
+    <ul class="plain src-list">${Object.keys(SOURCES).map(sourceLink).join('')}</ul>
+    <p class="small-note">Spotted something wrong? Use "Send feedback" at the bottom of the page.</p>`;
 
   $('#lib-care').innerHTML = `<p class="intro">Good care can add years to a garment. Always check the care label first.</p>` + CARE_GUIDE.map(c => `
     <details class="card"><summary><span class="card-title">${esc(c.fibre)}</span><span class="card-sub">${esc(c.summary)}</span></summary>
@@ -881,7 +1020,7 @@ function renderPrivacy() {
 }
 
 // ============================================
-// SHOP
+// BUYING GUIDE (the view keeps its old id, #shop, so saved links still work)
 // ============================================
 function renderShop() {
   $('#shop-guides').innerHTML = `<p class="intro">What to look for, garment by garment.</p>` + Object.values(MATERIAL_GUIDES).map(m => `
